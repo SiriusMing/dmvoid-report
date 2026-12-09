@@ -85,7 +85,7 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 <header class="wrap">
 <p class="meta">IllustrisTNG · TNG300-3-Dark · 快照 99（z = 0）· 纯暗物质 N 体模拟</p>
 <h1>空洞内部比宇宙快约 19% 膨胀，物质被推向又热又密的壁</h1>
-<p class="lede">在 2.44 亿个暗物质粒子中找到 790 个球形空洞（ρ &lt; 0.2ρ̄），把它们按尺寸分组叠加后，测量密度、径向速度、速度弥散随 r/R<sub>v</sub> 的变化。空洞内部是一股冷的、近乎均匀膨胀的单流，速度在 0.9 R<sub>v</sub> 处达到峰值；越过 R<sub>v</sub> 后速度骤降、弥散升到约 200 km/s。速度与密度满足一条与尺寸无关的普适关系，用非线性 Bernardeau 模型可从中反推出增长率 f，偏差约 5%，而线性理论高估约 21%。放到宇宙网里看，每个哈勃时间约一半的空洞区质量流入片，片又流入纤维，纤维流入结点；在红移空间里，壁上的随机运动盖过相干外流，使常用的线性 RSD 模型完全失效。所有新计算模块都通过了 13 项已知答案的测试。</p>
+<p class="lede">在 2.44 亿个暗物质粒子中找到 790 个球形空洞（ρ &lt; 0.2ρ̄），把它们按尺寸分组叠加后，测量密度、径向速度、速度弥散随 r/R<sub>v</sub> 的变化。空洞内部是一股冷的、近乎均匀膨胀的单流，速度在 0.9 R<sub>v</sub> 处达到峰值；越过 R<sub>v</sub> 后速度骤降、弥散升到约 200 km/s。速度与密度满足一条与尺寸无关的普适关系，用非线性 Bernardeau 模型可从中反推出增长率 f，偏差约 5%，而线性理论高估约 21%。放到宇宙网里看，每个哈勃时间约一半的空洞区质量流入片，片又流入纤维，纤维流入结点；在红移空间里，壁上的随机运动盖过相干外流，使常用的线性 RSD 模型完全失效。所有新计算模块都通过了 13 项已知答案的测试。第二阶段用自己写的 N 体代码跑了 5 个配对宇宙做对照实验，得到四个新结果：空洞外流被宇宙网“屏蔽”，只有空洞区物质按理论外流；红移空间模型的失败首先来自把弥散不同的空洞叠在一起；跟踪粒子看到的质量交换比边界通量多 14–21%；只用局部密度低于 1.2ρ̄ 的壳层做标定，在 6 个宇宙里推出的 f 偏差都不超过 4%，且几乎不受非线性程度影响。</p>
 <div class="figs">
 <div><b>790</b><span>个空洞，R<sub>v</sub> 5.0–17.1，中位 6.55 h⁻¹Mpc</span></div>
 <div><b>1.19 H₀</b><span>空洞内部的局部膨胀率</span></div>
@@ -102,7 +102,7 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 </header>
 
 <nav class="toc"><div class="wrap scroll">
-<a href="#data">数据与方法</a><a href="#basic">两张基本图</a><a href="#universal">普适关系与 f</a><a href="#cold">冷流与热壁</a><a href="#web">宇宙网与质量流</a><a href="#types">R 型与 S 型</a><a href="#bias">偏袒</a><a href="#evo">质量外流</a><a href="#pot">引力势</a><a href="#halo">空洞里的晕</a><a href="#bulk">整体运动</a><a href="#rsd">红移空间</a><a href="#hsw">HSW 拟合</a><a href="#robust">稳健性</a><a href="#valid">验证</a><a href="#next">局限与下一步</a><a href="#repro">复现</a>
+<a href="#data">数据与方法</a><a href="#basic">两张基本图</a><a href="#universal">普适关系与 f</a><a href="#cold">冷流与热壁</a><a href="#web">宇宙网与质量流</a><a href="#types">R 型与 S 型</a><a href="#bias">偏袒</a><a href="#evo">质量外流</a><a href="#pot">引力势</a><a href="#halo">空洞里的晕</a><a href="#bulk">整体运动</a><a href="#rsd">红移空间</a><a href="#hsw">HSW 拟合</a><a href="#robust">稳健性</a><a href="#explore">自建模拟与新发现</a><a href="#valid">验证</a><a href="#next">局限与下一步</a><a href="#repro">复现</a>
 </div></nav>
 
 <main class="wrap">
@@ -279,6 +279,81 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 <aside><b class="warn">尚未解决。</b>这一部分只做了比较，没有找到确切原因。建议在报告中作为开放问题提出，而不是结论。</aside>
 </section>
 
+<section id="explore">
+<h2>第二阶段：自己跑模拟做对照实验，得到四个新结果</h2>
+<p>TNG 只有一种宇宙学，所以没法回答“一个测 f 的方法是否真的随 f 变化”。为此我自己写了一个粒子-网格（PM）N 体代码（<code>scripts/pm_sim.py</code>：2LPT 初始条件、FastPM 积分格式、256³ 粒子、512³ 网格、205 h⁻¹Mpc 盒子），在本机跑了 5 个<b>配对宇宙</b>。它们用同一组随机初始涨落，只改变一个参数：</p>
+<div class="tbl"><table>
+<thead><tr><th>模拟</th><th>Ω<sub>m</sub></th><th>σ<sub>8</sub></th><th>真 f</th><th>空洞数</th><th>中位 R<sub>v</sub></th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>PM_fid</td><td>0.309</td><td>0.816</td><td>0.521</td><td>780</td><td>6.50</td><td style="text-align:left">与 TNG 相同的宇宙学</td></tr>
+<tr><td>PM_Om25 / PM_Om37</td><td>0.25 / 0.37</td><td>0.816</td><td>0.463 / 0.577</td><td>714 / 810</td><td>6.51 / 6.56</td><td style="text-align:left">改变 f</td></tr>
+<tr><td>PM_s8lo / PM_s8hi</td><td>0.309</td><td>0.70 / 0.93</td><td>0.521</td><td>614 / 772</td><td>6.25 / 6.80</td><td style="text-align:left">f 不变，只改非线性程度</td></tr>
+</tbody></table></div>
+
+<h3>自建模拟可以代替 TNG</h3>
+<div class="tbl"><table>
+<thead><tr><th>检验</th><th>PM_fid</th><th>TNG300-3-Dark</th></tr></thead>
+<tbody>
+<tr><td>功率谱之比，k = 0.08–1 h/Mpc</td><td colspan="2">0.98–1.03（k = 1.5 时 0.95）</td></tr>
+<tr><td>最大尺度上与线性理论之比（PM 代码自检）</td><td colspan="2">增长 1.004，功率 1.01（应为 1）</td></tr>
+<tr><td>空洞数 / 中位 R<sub>v</sub></td><td>780 / 6.50</td><td>790 / 6.55</td></tr>
+<tr><td>0.25R<sub>v</sub> 处密度 / 峰值外流 (H₀R<sub>v</sub>)</td><td>0.124 / 0.137</td><td>0.116 / 0.135</td></tr>
+<tr><td>a = 1 时欧拉净流：空洞区→片 / 片→纤维 / 纤维→结点</td><td>0.49 / 0.49 / 0.39</td><td>0.51 / 0.49 / 0.38</td></tr>
+<tr><td>红移空间：NP19 的 f；叠加 GSM 的 χ²/点</td><td>−0.34；15.8</td><td>−0.45；22.6</td></tr>
+</tbody></table></div>
+<p>写 PM 代码时发现并修正了一个错误：力计算里对 CIC 窗函数反卷积两次时，粒子在规则格点上造成的高频混叠被放大，大尺度功率谱偏高约 2.5 倍。改为不反卷积后，线性增长误差在 1% 以内。</p>
+
+<h3>结果一：红移空间的“失败”首先来自叠加，单个空洞的速度近似高斯</h3>
+<p>第一阶段发现：用叠加后的速度矩做高斯流模型（GSM），χ²/点 = 22.6。这里换一种做法：<b>每个空洞用它自己的密度、平均速度和弥散做 GSM，再平均</b>。这个“混合模型”的 χ²/点 降到 <b>1.48</b>（PM_fid 上为 0.97）。在壁上（1–1.5R<sub>v</sub>，以 km/s 为单位逐壳层计算后平均，口径与上一节的 3.2 不同），叠加后的速度分布超额峰度为 2.4；若每个空洞都是高斯分布、只是均值和弥散各不相同，混合后预测的峰度为 2.1；而单个空洞内部的峰度平均只有 0.5。所以重尾主要不是物理上的多流，而是把弥散相差很大的空洞混在一起造成的。这在 5 个 PM 宇宙里都成立：混合模型 χ²/点 0.5–1.2，叠加模型 8–27。“弥散不同的高斯叠加成重尾分布”在星系成对速度的研究里是已知机制，但我在检索到的空洞文献里没有找到逐个空洞拆开的定量检验。</p>
+<p>各空洞壁上的弥散差别很大（中位 139 km/s，16–84% 范围 99–212 km/s），但可以预测：只用壁的密度就能解释 log σ 方差的 63%，再加上 R<sub>v</sub> 和补偿程度 Δ(3R<sub>v</sub>)，可解释 78%。三者原则上都能从观测得到。</p>
+<p><b>但这不是全部原因。</b>按可观测量（补偿程度、尺寸）分组叠加后，χ² 下降，拟合出的 f 却仍然只有 0.17–0.36；即使按“上帝视角”的壁弥散分组，最好的一组也只有 0.40。更直接的检验是：给每个空洞已知的真实弥散，再让平均速度取 Bernardeau 公式（代入该空洞自己的 Δ(r)），拟合出的 f = −0.03 ± 0.06。可见问题主要出在 R<sub>v</sub> 以外的平均速度上，这就是结果二。</p>
+
+<h3>结果二：空洞的外流被宇宙网“屏蔽”</h3>
+<p>球对称模型（线性理论、Bernardeau）认为，某个半径上的外流只由该半径内的质量亏损 Δ 决定。按 T-web 把每个壳层里的物质分成四类后，情况并非如此：</p>
+<div class="tbl"><table>
+<thead><tr><th>r/R<sub>v</sub></th><th>空洞区</th><th>片</th><th>纤维</th><th>结点</th><th>纤维 + 结点的质量占比</th></tr></thead>
+<tbody>
+<tr><td>1.05</td><td class="hl">0.93</td><td>0.55</td><td>0.17</td><td>−0.23</td><td>17%</td></tr>
+<tr><td>1.25</td><td class="hl">1.03</td><td>0.56</td><td>−0.04</td><td>−2.0</td><td>42%</td></tr>
+<tr><td>1.55</td><td class="hl">1.15</td><td>0.67</td><td>−0.15</td><td>−2.1</td><td>56%</td></tr>
+</tbody></table></div>
+<p>（表中数值为各类物质实测平均径向速度与 Bernardeau 预测之比，TNG。）只有仍处在“空洞区”的物质按 Bernardeau 外流；片只有约 0.6 倍；纤维基本停住；结点反而向内落。壁上大部分质量属于片、纤维和结点，它们服从自身的引力动力学，与空洞的“推力”脱钩。换成可观测的说法：在同样的 Δ 下，壳层的局部密度 ρ 越高，外流越弱，ρ 超过约 1.2–1.5ρ̄ 就变成下落。这解释了第一阶段的两个现象：R<sub>v</sub> 外的平均速度低于理论，以及红移空间模型给出偏低甚至为负的 f。</p>
+<p><b>能否用来测 f？</b>在 PM_fid 里测出 ⟨v<sub>r</sub>⟩/f 随 (Δ, ρ) 的二维关系（下称“标定关系”），再拿到 TNG（不同代码、分辨率、随机种子）上拟合，速度剖面给出 f = 0.520 ± 0.014（真值 0.521）。把这个关系和随局部密度变化的弥散一起放进逐空洞流模型，去拟合 TNG 的红移空间四极矩，得到 <b>f = 0.497 ± 0.013</b>（−4.6%），而第一阶段的方法给出的是 −0.45 到 0.24。</p>
+<p>这个红移空间结果有三点保留：(1) 它要求弥散随 f 同比例缩放，若弥散固定不变，拟合给出 0.91 ± 0.07，f 与弥散高度简并；(2) 形状仍有系统偏差（χ²/点 = 4.8，四极矩在 1.3R<sub>v</sub> 处偏深、2R<sub>v</sub> 以外偏浅）；(3) 换到其他宇宙学时它不可靠：只跟上 58% 的 f 变化，并被 σ<sub>8</sub> 严重误导（见结果四）。所以 TNG 上的 0.497 只能算同一宇宙学下的自洽检验。</p>
+<figure><div class="plate"><img src="fig/fig_screening.png" alt="宇宙网屏蔽：各类结构的外流与 Bernardeau 之比、外流对局部密度的依赖、红移空间四极矩的混合模型" loading="lazy"></div><figcaption>(a) 各类结构的平均外流 / Bernardeau 预测（TNG）；(b) 固定 Δ 时，外流随壳层局部密度下降，点线为 Bernardeau；(c) TNG 红移空间四极矩：叠加 GSM（橙）、逐空洞 GSM 平均（蓝）、用 PM 标定的屏蔽模型的最佳拟合（绿色虚线；f 接近真值，但形状仍有偏差，换宇宙学后也不可靠，见结果四）。</figcaption></figure>
+
+<h3>结果三：跟踪粒子看到的质量交换比边界通量多 14–21%</h3>
+<p>第一阶段的质量流是穿过“此刻”结构边界的瞬时通量（欧拉）。PM 模拟里每个快照的粒子编号相同，可以直接跟踪同一批粒子在 a = 0.7、0.8、0.9、1.0 时属于哪一类（拉格朗日）：</p>
+<ul>
+<li><b>空洞区 → 片：</b>真实净转移比边界通量多 14–21%（a = 0.9→1.0：每哈勃时间 0.60 对 0.53）。一个可能的解释是边界本身在向空洞区推进，边缘的格点被“升级”为片（未单独检验）。纤维 → 结点则相反，真实转移比通量少 2–10%。</li>
+<li><b>“反向流”主要是短期抖动：</b>每个 Δa = 0.1 区间里，反向移动的质量是较低一级质量的 1.4–1.9%；但直接比较 a = 0.7 和 1.0，片 → 空洞区只剩空洞区质量的 0.45%。按这个长间隔算，空洞区↔片之间 98% 的交换是单向的，片↔纤维 95%，纤维↔结点 87%。Cautun 等（2014）报告过显著的反向流，并归因于分类误差；这里的结果说明，它强烈依赖于比较的时间间隔。</li>
+<li><b>跳级很少但不可忽略：</b>a = 0.7→1.0 之间，0.62% 的空洞区质量从空洞区变成了纤维，是欧拉通量估计（0.14%）的 4 倍多。三个短区间里直接跳级的加起来只有 0.20%，所以大部分是在中间某个快照先成为片、再进入纤维。</li>
+</ul>
+<figure><div class="plate"><img src="fig/fig_lagrangian.png" alt="欧拉通量与跟踪粒子的净转移率比较，以及短期与长期的反向流比例" loading="lazy"></div><figcaption>(a) 实线：跟踪粒子的净转移率；虚线：穿过固定边界的通量。(b) 反向移动的质量比例：三个 Δa = 0.1 区间分别统计后相加（橙）与直接比较 a = 0.7 和 1.0（蓝）。</figcaption></figure>
+
+<h3>结果四：对照实验——只用未落入稠密结构的壳层，标定关系才真正测到 f</h3>
+<p>同一组随机涨落下只改 Ω<sub>m</sub>（f 变）或只改 σ<sub>8</sub>（f 不变），看各估计量怎样响应。把响应写成 f<sub>测</sub> ∝ f<sup>a</sup> σ<sub>8</sub><sup>b</sup>：</p>
+<div class="tbl"><table>
+<thead><tr><th>估计量</th><th>Ω<sub>m</sub> = 0.25 / 0.31 / 0.37<br>（真 f = 0.463 / 0.521 / 0.577）</th><th>σ<sub>8</sub> = 0.70 / 0.82 / 0.93<br>（真 f = 0.521）</th><th>a</th><th>b</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">速度剖面，线性理论（R<sub>v</sub> 内）</td><td>0.529 / 0.589 / 0.647</td><td>0.608 / 0.589 / 0.576</td><td>0.90</td><td>−0.19</td></tr>
+<tr><td style="text-align:left">速度剖面，Bernardeau（R<sub>v</sub> 内）</td><td>0.424 / 0.471 / 0.517</td><td>0.488 / 0.471 / 0.460</td><td>0.90</td><td>−0.20</td></tr>
+<tr><td style="text-align:left">速度剖面，Bernardeau（R<sub>v</sub> 外）</td><td>0.450 / 0.495 / 0.541</td><td>0.467 / 0.495 / 0.541</td><td>0.83</td><td class="hl">+0.51</td></tr>
+<tr><td style="text-align:left">标定关系，全部壳层</td><td>0.500 / 0.530 / 0.557</td><td>0.524 / 0.530 / 0.556</td><td class="hl">0.48</td><td>+0.21</td></tr>
+<tr><td style="text-align:left"><b>标定关系，只用 ρ &lt; 1.2ρ̄ 的壳层</b></td><td><b>0.469 / 0.524 / 0.581</b></td><td><b>0.541 / 0.524 / 0.531</b></td><td class="hl">0.97</td><td class="hl">−0.07</td></tr>
+<tr><td style="text-align:left">红移空间，NP19</td><td>−0.26 / −0.34 / −0.39</td><td>−0.13 / −0.34 / −0.50</td><td>—</td><td>—</td></tr>
+<tr><td style="text-align:left">红移空间，GSM + Bernardeau 平均速度</td><td>0.16 / 0.19 / 0.25</td><td>0.27 / 0.19 / 0.16</td><td>2.0</td><td>−1.9</td></tr>
+<tr><td style="text-align:left">红移空间，屏蔽流模型（PM_fid 标定）</td><td>0.440 / 0.492 / 0.500</td><td>0.344 / 0.492 / 0.548</td><td class="hl">0.58</td><td class="hl">+1.64</td></tr>
+<tr><td style="text-align:left">同上，只让 ρ &lt; 1.2ρ̄ 的壳层随 f 缩放</td><td>0.29 / 0.25 / 0.29</td><td>0.30 / 0.25 / 0.35</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p><b>速度剖面公式。</b>从 R<sub>v</sub> 以内的速度剖面测 f，实际测到的约是 f<sup>0.9</sup>σ<sub>8</sub><sup>−0.2</sup>。它能跟上 f，偏差基本固定（线性 +13%，Bernardeau −10%），可以用模拟校正；但它也会被非线性程度误导：σ<sub>8</sub> 从 0.70 变到 0.93，推出的 f 下降约 6%。σ<sub>8</sub> 较小时空洞更少、更小（614 个，中位 R<sub>v</sub> 6.25），所以部分 σ<sub>8</sub> 依赖来自样本本身的变化。R<sub>v</sub> 以外更糟：Bernardeau 推出的 f 随 σ<sub>8</sub> 明显上升（b = +0.51），说明壁外的外流强度取决于非线性程度。</p>
+<p><b>标定关系为什么只跟上一半。</b>把壳层按局部密度分开，在 PM_fid 里分别算响应：ρ &lt; 0.5ρ̄ 的壳层 a = 0.93，0.5–1.2ρ̄ 的壳层 a = 0.98，而 ρ &gt; 1.2ρ̄ 的壳层（占壳层质量的 33%）只有 a = 0.17。后者的物质正在落入纤维和结点（结果二），它们的速度几乎不随 f 变化，却在加权拟合里占了很大权重。</p>
+<p><b>只用 ρ &lt; 1.2ρ̄ 的壳层，问题就解决了：</b>a = 0.97，b = −0.07，六个宇宙推出的 f 都在真值的 +0.5% 到 +3.9% 以内（jackknife 误差约 1%）。反过来用 TNG 标定、拿到五个 PM 宇宙上，偏差为 −1.3% 到 +2.3%（a = 0.96，b = −0.08）。作为对比，最常用的 Bernardeau 公式偏 −10%，且 b = −0.20。<b class="warn">注意：</b>阈值 1.2 是看过数据后选的。换成 1.0 得 a = 1.01、b = −0.10，结论不变；换成 1.5 退化为 a = 0.85，因为又混进了部分下落的壳层。</p>
+<p><b>红移空间的方法都没有通过这个检验。</b>NP19 在 6 个宇宙里都给出负的 f；GSM + Bernardeau 只有 0.16–0.27，且对 σ<sub>8</sub> 的依赖比对 f 还强。用 PM_fid 标定的屏蔽流模型在 TNG 上看似成功（0.497），但换宇宙学后只跟上 58% 的 f 变化，并被非线性程度严重误导：σ<sub>8</sub> = 0.70 时推出 0.34（−34%）。一个可能的原因是弥散表来自 σ<sub>8</sub> = 0.82 的宇宙，σ<sub>8</sub> 低时弥散被高估，拟合靠压低 f 来补偿（未单独检验）。把速度剖面里有效的密度筛选搬到红移空间（只让 ρ &lt; 1.2ρ̄ 的壳层随 f 缩放）也不行：6 个宇宙都得到 0.22–0.35，与真 f 无关（低于 0.30 的值落在拟合网格边缘，只能看作上限）。<b>结论：</b>对这些暗物质空洞，红移空间里的 f 与壁上的弥散高度简并；TNG 上的 0.497 只是同一宇宙学下的自洽检验，不能当作可推广的测量方法。目前唯一通过对照实验的是在实空间速度剖面上、只用低密度壳层的标定关系。</p>
+<figure><div class="plate"><img src="fig/fig_cosmo_response.png" alt="各估计量随 f 和 σ8 的响应，以及外流与局部密度关系在不同宇宙学下的比较" loading="lazy"></div><figcaption>(a) 改 Ω<sub>m</sub>（σ<sub>8</sub> 不变）时推出的 f 与真 f，黑线为一一对应；(b) 改 σ<sub>8</sub>（真 f 不变）时推出的 f / 真 f；(c) Δ ≈ −0.5 时外流随局部密度的变化，六个宇宙几乎重合，灰线为 Bernardeau。颜色：蓝 = 速度剖面公式，绿 = 标定关系，橙 = 红移空间方法。</figcaption></figure>
+<aside><b>与文献的关系（需核实）。</b>非高斯速度分布的流模型（arXiv:2002.02683）、空洞周围弥散随半径变化（arXiv:1707.08121）都已有讨论；Cautun 等（2014）研究过宇宙网各成分之间的质量流。下面几点在我检索到的文献里没有找到直接对应：逐空洞混合模型的定量分解、按宇宙网类型拆开的“外流屏蔽”、拉格朗日与欧拉交换率的对比，配对模拟测出的 f<sup>0.9</sup>σ<sub>8</sub><sup>−0.2</sup> 响应，以及按局部密度筛选壳层后得到的近乎无偏、对 σ<sub>8</sub> 不敏感的标定关系。检索只覆盖了部分文献，作为研究结论前需要系统地查一遍。<br><br><b class="warn">限制。</b>每个宇宙学只有一个随机种子，配对模拟共用初始涨落，所以 a、b 的误差偏小（宇宙方差部分抵消），TNG 是唯一独立的样本；PM 分辨率低于 TNG（力分辨率约 0.8 h⁻¹Mpc），结点内部的动力学不可靠；示踪体仍是暗物质粒子而非星系。</aside>
+</section>
+
 <section id="valid">
 <h2>验证：13 项已知答案测试和 8 项交叉核对全部通过</h2>
 <p>每个新计算模块都先在答案已知的合成数据上测试（<code>scripts/15_validate.py</code>，结果在 <code>validation_summary.json</code>），再与独立脚本的结果交叉核对。</p>
@@ -318,17 +393,19 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 <section id="next">
 <h2>局限与下一步</h2>
 <ul>
-<li><b>只有 z = 0 一个快照。</b>“空洞怎样演化”目前只能从连续性方程推断瞬时速率。下载 z ≈ 0.5、1、2 的快照（每个约 8.2 GB）就能直接比较剖面随时间的变化，并检验 f(z)。</li>
+<li><b>TNG 只用了 z = 0 一个快照。</b>自建 PM 模拟已有 a = 0.7–1.0 的四个快照（用于拉格朗日分析）。“空洞怎样演化”目前只能从连续性方程推断瞬时速率。下载 z ≈ 0.5、1、2 的快照（每个约 8.2 GB）就能直接比较剖面随时间的变化，并检验 f(z)。</li>
 <li><b>分辨率。</b>TNG300-3 粒子质量 3 × 10⁹ M☉/h，最小的空洞里粒子较少。可以用 TNG300-2 / -1 或 TNG100 的子体积检查小尺度结果是否收敛。</li>
 <li><b>找法依赖。</b>HSW 失效和尺寸函数偏差都指向球形找法本身。用分水岭方法（VIDE / REVOLVER）重找一遍，是判断哪些结论属于物理、哪些属于方法的最直接办法。</li>
 <li><b>误差估计。</b>剖面的误差目前是组内标准误（偏袒用了子盒 jackknife，红移空间用了空洞 jackknife）。把盒子切成 8 或 27 个子块做 jackknife，会给出包含宇宙方差的更可靠误差。</li>
+<li><b>把标定关系做成模拟器。</b>目前每个宇宙学只有一个随机种子、两个参数方向。多跑几个种子、加上 w 和中微子质量，就能检验“只用 ρ &lt; 1.2ρ̄ 壳层”的标定是否普遍无偏，并给出真实的误差。</li>
+<li><b>红移空间仍未解决。</b>屏蔽流模型在 TNG 上 f 对了，但换宇宙学后被 σ<sub>8</sub> 误导，四极矩形状也有偏差（χ²/点 4.8）。需要能独立约束壁上弥散的信息（例如把弥散表也做成随 σ<sub>8</sub> 变化的模拟器，或联合单极矩和实空间密度剖面），才能打破 f 与弥散的简并。</li>
 <li><b>红移空间在星系示踪体上重做。</b>暗物质粒子空洞的 RSD 被壁上弥散主导；用晕作示踪体、分水岭找法重做，才能判断这个问题在观测中有多严重。</li>
 <li><b>向观测靠拢。</b>用晕（或 TNG 全物理版本里的星系）代替暗物质粒子做示踪体，并在红移空间重做，就能直接对应 SDSS、DESI 的空洞分析。</li>
 </ul>
 </section>
 
 <section id="repro">
-<h2>复现：15 个脚本，主流程一条命令</h2>
+<h2>复现：21 个分析脚本 + 自写 PM 模拟代码</h2>
 <p>代码在 <code>scripts/</code>，输出在 <code>output/TNG300-3-Dark/</code>。粒子相关的步骤（01–03、05、06、08、11、12）在服务器上并行运行（Linux 下自动用 min(核数, 32) 个进程，可用 <code>NPROC</code> 改）；07、09、10、13、14、15 只读结果文件，在本地运行。</p>
 <div class="tbl"><table>
 <thead><tr><th>脚本</th><th style="text-align:left">内容</th></tr></thead>
@@ -348,6 +425,13 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 <tr><td>13_void_bias.py</td><td style="text-align:left">空洞偏袒与补偿关系（本地）</td></tr>
 <tr><td>14_web_rsd_plots.py</td><td style="text-align:left">宇宙网、红移空间的模型拟合与作图（本地）</td></tr>
 <tr><td>15_validate.py</td><td style="text-align:left">13 项已知答案测试（本地，约 6 分钟）</td></tr>
+<tr><td>pm_sim.py</td><td style="text-align:left">自写 PM N 体代码：2LPT 初始条件、FastPM 积分、输出 TNG 格式快照（本机每个宇宙 15–25 分钟）</td></tr>
+<tr><td>16_rsd_split.py</td><td style="text-align:left">叠加 GSM 与逐空洞 GSM 对比、分组测 f、峰度分解</td></tr>
+<tr><td>17_cosmo_response.py</td><td style="text-align:left">各估计量对 f、σ<sub>8</sub> 的响应；标定关系与按密度筛选</td></tr>
+<tr><td>18_lagrangian_web.py</td><td style="text-align:left">跟踪粒子的宇宙网转移率与欧拉通量对比</td></tr>
+<tr><td>19_mixture_fit.py</td><td style="text-align:left">逐空洞理论平均速度 + 三种弥散处理能否找回 f</td></tr>
+<tr><td>20_calibrated_rsd.py</td><td style="text-align:left">用屏蔽标定关系拟合红移空间四极矩</td></tr>
+<tr><td>21_new_findings_plots.py</td><td style="text-align:left">第二阶段的作图</td></tr>
 </tbody></table></div>
 <div class="codebox"><button class="copy" type="button" data-for="cmd">复制</button><pre id="cmd"><code>bash scripts/run_all.sh                       # 01–04 主流程
 cd scripts
@@ -357,7 +441,14 @@ for dv in 0.1 0.3; do TAG=dv$dv DELTA_V=$dv python 02_find_voids.py && TAG=dv$dv
 python 10_robustness_vsf.py
 python 11_cosmic_web.py && NPROC=96 python 12_rsd_stack.py      # 服务器
 python 13_void_bias.py && python 14_web_rsd_plots.py            # 本地
-python 15_validate.py                                           # 验证</code></pre></div>
+python 15_validate.py                                           # 验证
+# 第二阶段（本地 Mac，10 核，总计约 5 小时）
+python 16_rsd_split.py && python 19_mixture_fit.py              # TNG：逐空洞流模型
+python pm_sim.py PM_fid --Om 0.3089 --s8 0.8159 --out 0.7,0.8,0.9,1.0
+bash run_pm_pipeline.sh PM_fid && bash run_pm_suite.sh          # 5 个配对宇宙 + 找空洞
+SIM=PM_fid python 18_lagrangian_web.py 70,80,90,99              # 拉格朗日交换率
+CAL=PM_fid python 20_calibrated_rsd.py && bash run_suite_rsd2.sh
+python 17_cosmo_response.py && python 21_new_findings_plots.py</code></pre></div>
 </section>
 </main>
 <footer class="wrap">数据：IllustrisTNG 公开数据（Nelson et al. 2019）。所有数值均来自本项目脚本的实际输出，误差除注明外为统计误差。</footer>
