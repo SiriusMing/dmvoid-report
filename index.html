@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>暗物质空洞动力学</title>
+<meta name="claude:search" content="A Chinese-language research report on cosmic voids in a dark-matter-only N-body simulation (IllustrisTNG TNG300-3-Dark, z=0). It shows stacked density and radial-velocity profiles, velocity dispersion, void types, cosmic-web classification and mass flow between web components, void bias, redshift-space distortions, potential, bulk motion, robustness and validation tests, with figures and tables. Reads like a journal article or lab write-up with wide figures and margin notes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research write-up a student hands to a supervisor; calm, exact, every number kept
+   IDEA a journal article: one reading column, wide figures breaking out, caveats as margin notes
+   PICTURE the two plots the supervisor asked for (density and radial velocity vs r/R_v), drawn live from the stacked data
+   COLOUR white ground, ink #14110f, ultramarine #1d2bd8 leading, an ultramarine ramp for void size, cool grey rules; night #0d0e18
+   TYPE Spectral / Noto Serif SC for headings, Inter / system CJK sans for text
+   LAYOUT laptop: title and lede across, figures row, two charts side by side; 720px keeps both charts; phone stacks title, charts, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e8e9f3);--mut:light-dark(#585c6b,#a0a3b8);--rule:light-dark(#dfe1e8,#272b40);--acc:light-dark(#1d2bd8,#9aa4ff);--pan:light-dark(#f3f4f9,#151729);--g1:light-dark(#a4abf3,#4b539e);--g2:light-dark(#6b77e8,#6f7bf0);--g3:light-dark(#2e3cdb,#a1aaff);--g4:light-dark(#111a8f,#dfe2ff);--warn:light-dark(#b4441c,#ff9b70)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Inter,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,"Noto Serif SC","Songti SC",serif;font-weight:600;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.3vw,48px);line-height:1.15;max-width:22em}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.25;margin-bottom:14px}
+h3{font-size:18px;line-height:1.35;margin:22px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+header.wrap{padding-top:clamp(28px,4vw,56px)}
+.meta{color:var(--mut);font-size:14px;margin:0 0 14px}
+.lede{font-size:18px;line-height:1.65;max-width:46em;margin:18px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin:28px 0 0}
+.figs div{padding:14px 16px 14px 0}
+.figs b{display:block;font:600 clamp(26px,3vw,34px)/1.1 Spectral,"Noto Serif SC",serif;white-space:nowrap}
+.figs span{display:block;font-size:14px;color:var(--mut);line-height:1.45;margin-top:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:26px}
+.hero h3{margin:0 0 2px;font-size:17px}
+.hero .sub{font-size:14px;color:var(--mut);margin:0 0 6px}
+.fig{position:relative;min-height:330px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,"PingFang SC",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .ann{fill:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:18px}
+.legend i{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+nav.toc{border-block:1px solid var(--rule);background:var(--bg);margin-top:34px;z-index:5}
+nav.toc .scroll{display:flex;gap:4px 20px;padding-block:10px;white-space:nowrap;font-size:14.5px}
+nav.toc a{color:var(--ink);text-decoration:none;flex:none}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--acc);text-decoration:underline}
+.scroll{overflow-x:auto}
+section{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);column-gap:56px;padding-block:clamp(30px,4vw,52px);border-bottom:1px solid var(--rule)}
+section>*{grid-column:1}
+section>aside{grid-column:2;grid-row:span 3;align-self:start;font-size:14.5px;line-height:1.6;color:var(--mut);border-top:1px solid var(--rule);padding-top:10px;margin-top:6px}
+aside b{color:var(--ink);font-weight:600}
+figure{grid-column:1/-1;margin:14px 0 22px}
+figure .plate{background:#fff;border-radius:6px;padding:10px;border:1px solid var(--rule)}
+figure img{display:block;width:100%;max-width:100%;height:auto}
+figcaption{font-size:14.5px;color:var(--mut);margin-top:8px;max-width:60em}
+.pair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pair figure{margin:14px 0 8px}
+ul,ol{margin:0 0 14px;padding-left:1.3em}
+li{margin-bottom:6px}
+.tbl{grid-column:1/-1;overflow-x:auto;margin:6px 0 18px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-weight:600;border-bottom:1px solid var(--ink);font-size:14px}
+th:first-child,td:first-child{text-align:left}
+td.hl{color:var(--acc);font-weight:600}
+.eq{font-family:Spectral,serif;font-size:18px;background:var(--pan);padding:10px 14px;border-radius:6px;margin:4px 0 14px;overflow-x:auto;white-space:nowrap}
+code{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+pre{background:var(--pan);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:0;font-size:14px}
+.codebox{position:relative;grid-column:1/-1;margin:6px 0 16px}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:0 14px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{border-color:var(--acc)}
+.copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.warn{color:var(--warn);font-weight:600}
+footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+@media(max-width:899px){section{grid-template-columns:minmax(0,1fr)}section>aside{grid-column:1;grid-row:auto;margin:4px 0 16px}}
+@media(max-width:640px){.hero,.pair{grid-template-columns:minmax(0,1fr)}.fig{min-height:290px}table{font-size:13px}th,td{padding:6px 6px}.lede{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<p class="meta">IllustrisTNG · TNG300-3-Dark · 快照 99（z = 0）· 纯暗物质 N 体模拟</p>
+<h1>空洞内部比宇宙快约 19% 膨胀，物质被推向又热又密的壁</h1>
+<p class="lede">在 2.44 亿个暗物质粒子中找到 790 个球形空洞（ρ &lt; 0.2ρ̄），把它们按尺寸分组叠加后，测量密度、径向速度、速度弥散随 r/R<sub>v</sub> 的变化。空洞内部是一股冷的、近乎均匀膨胀的单流，速度在 0.9 R<sub>v</sub> 处达到峰值；越过 R<sub>v</sub> 后速度骤降、弥散升到约 200 km/s。速度与密度满足一条与尺寸无关的普适关系，用非线性 Bernardeau 模型可从中反推出增长率 f，偏差约 5%，而线性理论高估约 21%。放到宇宙网里看，每个哈勃时间约一半的空洞区质量流入片，片又流入纤维，纤维流入结点；在红移空间里，壁上的随机运动盖过相干外流，使常用的线性 RSD 模型完全失效。所有新计算模块都通过了 13 项已知答案的测试。</p>
+<div class="figs">
+<div><b>790</b><span>个空洞，R<sub>v</sub> 5.0–17.1，中位 6.55 h⁻¹Mpc</span></div>
+<div><b>1.19 H₀</b><span>空洞内部的局部膨胀率</span></div>
+<div><b>70 → 143</b><span>峰值外流速度 km/s，从最小到最大一组</span></div>
+<div><b>−5% / +21%</b><span>增长率 f 的反推偏差：非线性模型 / 线性理论</span></div>
+<div><b>~20 → ~200</b><span>径向速度弥散 km/s：中心 → 壁</span></div>
+<div><b>51 → 49 → 38%</b><span>每哈勃时间净流：空洞区 → 片 → 纤维 → 结点</span></div>
+</div>
+<div class="hero">
+<div><h3>密度剖面 ρ(r)/ρ̄</h3><p class="sub">中心约 0.1ρ̄，在 R<sub>v</sub> 处陡升，小空洞外有一圈 5–10% 的脊</p><div class="fig"><svg id="cRho" role="img" aria-label="四个尺寸组的叠加密度剖面"></svg></div></div>
+<div><h3>径向速度剖面 v<sub>r</sub>(r)</h3><p class="sub">内部线性增长（类哈勃膨胀），大空洞外流更快、更远</p><div class="fig"><svg id="cV" role="img" aria-label="四个尺寸组的叠加径向速度剖面"></svg></div></div>
+</div>
+<div class="legend" id="leg"></div>
+</header>
+
+<nav class="toc"><div class="wrap scroll">
+<a href="#data">数据与方法</a><a href="#basic">两张基本图</a><a href="#universal">普适关系与 f</a><a href="#cold">冷流与热壁</a><a href="#web">宇宙网与质量流</a><a href="#types">R 型与 S 型</a><a href="#bias">偏袒</a><a href="#evo">质量外流</a><a href="#pot">引力势</a><a href="#halo">空洞里的晕</a><a href="#bulk">整体运动</a><a href="#rsd">红移空间</a><a href="#hsw">HSW 拟合</a><a href="#robust">稳健性</a><a href="#valid">验证</a><a href="#next">局限与下一步</a><a href="#repro">复现</a>
+</div></nav>
+
+<main class="wrap">
+<section id="data">
+<h2>数据：TNG300-3-Dark z = 0 的全部 625³ 个粒子</h2>
+<p>盒子边长 205 h⁻¹Mpc，共 244,140,625 个暗物质粒子，单粒子质量 3.03 × 10⁹ M☉/h。宇宙学参数取 Planck 2015：Ω<sub>m</sub> = 0.3089，Ω<sub>b</sub> = 0.0486，h = 0.6774，n<sub>s</sub> = 0.9667，σ₈ = 0.8159。用到的字段是坐标、速度（乘 √a 换成本动速度）、势能、SubfindDMDensity（局部密度）。</p>
+<h3>找空洞：球形欠密度方法</h3>
+<ol>
+<li>把粒子用 CIC 分配到 256³ 网格，高斯平滑后取 δ &lt; −0.7 的局部极小作为种子。</li>
+<li>从种子向外长球，直到球内平均密度升到 0.2ρ̄（即 Δ(R<sub>v</sub>) = −0.8），球半径就是 R<sub>v</sub>。</li>
+<li>随机挪动中心 40 次，保留使 R<sub>v</sub> 最大的位置；去掉互相重叠的球，只留 R<sub>v</sub> ≥ 5 h⁻¹Mpc。</li>
+</ol>
+<h3>叠加剖面</h3>
+<p>每个空洞从 0 到 3R<sub>v</sub> 分 30 层球壳，统计每层的粒子数、径向速度和切向速度。速度都减去空洞自身的整体速度 V<sub>c</sub>（R<sub>v</sub> 内粒子的平均速度），只看“相对空洞中心”的运动。按 R<sub>v</sub> 分成空洞数相同的四组（每组 196–198 个）再求平均。</p>
+<aside><b>为什么选这个模拟。</b>TNG300 盒子最大，能给出足够多的大空洞；-3 是最低分辨率档，一个快照 8.2 GB。在 128 核服务器上并行，每一步几分钟（全部用 CPU，没有用 GPU）。代价是小空洞（R<sub>v</sub> ≈ 5）里只有几千个粒子，见“局限”。</aside>
+</section>
+
+<section id="basic">
+<h2>两张基本图：密度在 R<sub>v</sub> 处陡升，速度在 0.9 R<sub>v</sub> 处最大</h2>
+<p><b>密度–r。</b>四组的中心密度都在 0.10–0.13ρ̄，然后缓慢上升，到 R<sub>v</sub> 附近一跃到接近平均密度。小空洞外面有一圈约 1.05–1.10ρ̄ 的脊（被挤出来的物质），最大一组没有明显的脊，在 3R<sub>v</sub> 处仍略低于平均（Δ(3R<sub>v</sub>) ≈ −0.10）：大空洞本身嵌在更大的欠密区里。</p>
+<p><b>速度–r。</b>内部 v<sub>r</sub> 几乎正比于 r，即空洞像一个小宇宙那样均匀膨胀。峰值出现在 0.85–0.95R<sub>v</sub>，四组分别为 70、82、99、143 km/s。出了壁速度迅速下降：前三组分别在约 1.8、1.6、2.1R<sub>v</sub> 处转为向内落，3R<sub>v</sub> 处为 −21、−41、−9 km/s；最大一组到 3R<sub>v</sub> 仍以约 11 km/s 向外流。</p>
+<div class="pair">
+<figure><div class="plate"><img src="fig/fig_density_profile.png" alt="四个尺寸组的叠加密度剖面，带误差棒" loading="lazy"></div><figcaption>密度剖面（误差为组内标准误）。</figcaption></figure>
+<figure><div class="plate"><img src="fig/fig_velocity_profile.png" alt="四个尺寸组的叠加径向速度剖面与线性理论对比" loading="lazy"></div><figcaption>速度剖面，虚线为线性理论 v = −(f/3)H₀rΔ。</figcaption></figure>
+</div>
+<figure><div class="plate"><img src="fig/fig_flow_field.jpg" alt="最大 R 型空洞和最大 S 型空洞的密度切片与流线图" loading="lazy"></div><figcaption>两个典型空洞的流场：左为最大的 R 型空洞（R<sub>v</sub> = 17.1），右为最大的 S 型空洞（R<sub>v</sub> = 11.8）。底图是 ±0.3R<sub>v</sub> 薄片的密度，流线颜色是径向速度（红向外、蓝向内）。S 型空洞外的壳层正在向内塌。</figcaption></figure>
+<figure><div class="plate"><img src="fig/fig_slice.png" alt="整个盒子的密度切片，叠加找到的空洞圆圈" loading="lazy"></div><figcaption>全盒子密度切片与空洞位置，空洞落在纤维和结点之间的空白处。</figcaption></figure>
+</section>
+
+<section id="universal">
+<h2>速度只取决于内部密度：所有尺寸落在同一条曲线上，可用来测增长率 f</h2>
+<p>把每一层的 v<sub>r</sub>/(H₀r) 对该半径内的累积密度对比 Δ(r) 作图，790 个空洞、所有半径、三种阈值的点都落在一条线上。理论上：</p>
+<div class="eq">线性：v / (H₀r) = −(f/3) Δ　　Bernardeau 非线性：v / (H₀r) = (f/2) [1 − (1+Δ)<sup>2/3</sup>]</div>
+<p>在 R<sub>v</sub> 内部（Δ ≈ −0.93 时），实测速度是线性理论的 1.27–1.37 倍，正好是 Bernardeau 模型预测的非线性增强。在 R<sub>v</sub> 外，速度反而低于线性理论，这是壁上物质减速、壳层交叉的结果。</p>
+<p>只用 R<sub>v</sub> 以内的点拟合 f（真值 0.5213），bootstrap 误差：</p>
+<div class="tbl"><table>
+<thead><tr><th>空洞阈值</th><th>线性理论拟合 f</th><th>偏差</th><th>Bernardeau 拟合 f</th><th>偏差</th></tr></thead>
+<tbody>
+<tr><td>ρ &lt; 0.1ρ̄</td><td>0.665</td><td>+28%</td><td class="hl">0.504</td><td>−3.3%</td></tr>
+<tr><td>ρ &lt; 0.2ρ̄（主样本）</td><td>0.631 ± 0.002</td><td>+21%</td><td class="hl">0.496 ± 0.001</td><td>−4.9%</td></tr>
+<tr><td>ρ &lt; 0.3ρ̄</td><td>0.595</td><td>+14%</td><td class="hl">0.478</td><td>−8.3%</td></tr>
+</tbody></table></div>
+<figure><div class="plate"><img src="fig/fig_v_delta_universal.png" alt="v/(H0 r) 对 Δ 的二维直方图，叠加线性、Bernardeau 和幂律模型" loading="lazy"></div><figcaption>v<sub>r</sub>/(H₀r)–Δ 关系。灰虚线为线性理论，橙点线为 Bernardeau，右侧为不同尺寸组的残差。</figcaption></figure>
+<aside><b>意义。</b>在观测中，空洞周围星系的红移空间畸变正是用这条关系来测 f 的。这里说明：在空洞内部用线性理论会把 f 高估 15–30%，必须用非线性映射。<br><br><b>注意。</b>±0.001 只是统计误差；不同阈值之间 0.48–0.50 的差别才是更真实的系统误差。</aside>
+</section>
+
+<section id="cold">
+<h2>空洞内部是冷的单流，壁是热的多流区</h2>
+<p>速度弥散 σ<sub>r</sub>（围绕平均径向速度的散布）从中心的 17、18、20、27 km/s（四组）升到壁上（1–1.5R<sub>v</sub>）的 160、195、203、215 km/s，到 3R<sub>v</sub> 约 350 km/s。也就是说内部粒子几乎都以同一速度整体外流，而壁上的粒子已经被晕和纤维的引力“搅热”。</p>
+<p>有序运动与随机运动之比 ⟨v<sub>r</sub>⟩/σ<sub>r</sub> 在壁内侧达到 1.8–2.4：这是整个剖面上流动最“整齐”的地方。各向异性参数 β = 1 − σ<sub>t</sub>²/(2σ<sub>r</sub>²) 在中心为 0.13–0.31，壁上 0.28–0.35，运动偏向径向。</p>
+<p>相空间图 P(v<sub>r</sub> | r) 把这一点看得最清楚：R<sub>v</sub> 内是一条细的单值速度带，越过 R<sub>v</sub> 后速度分布迅速展宽成多流。</p>
+<figure><div class="plate"><img src="fig/fig_dispersion.png" alt="径向速度弥散、各向异性参数和有序与随机运动之比随半径变化" loading="lazy"></div><figcaption>左：σ<sub>r</sub>(r)；中：β(r)；右：⟨v<sub>r</sub>⟩/σ<sub>r</sub>。</figcaption></figure>
+<figure><div class="plate"><img src="fig/fig_phase_space.png" alt="小空洞和大空洞的径向速度相空间分布" loading="lazy"></div><figcaption>径向相空间 P(v<sub>r</sub> | r/R<sub>v</sub>)，每个半径单独归一化。</figcaption></figure>
+</section>
+
+<section id="web">
+<h2>物质沿宇宙网逐级流动：空洞区 → 片 → 纤维 → 结点</h2>
+<p>用潮汐张量（T-web，Hahn 等 2007；Forero-Romero 等 2009）给 256³ 网格的每个格点分类：密度先用 2 h⁻¹Mpc 高斯平滑，再数潮汐张量有几个本征值大于阈值 λ<sub>th</sub> = 0.2，0、1、2、3 个分别对应空洞区、片（墙）、纤维、结点。粒子的动量也分配到同一网格上，于是可以算出每类结构的局部膨胀率，以及穿过类与类边界的净质量流。</p>
+<div class="tbl"><table>
+<thead><tr><th>结构</th><th>体积</th><th>质量</th><th>H<sub>loc</sub>/H₀</th><th>每哈勃时间净流出（占自身质量）</th></tr></thead>
+<tbody>
+<tr><td>空洞区</td><td>37.2%</td><td>9.7%</td><td>1.11</td><td class="hl">→ 片 51%</td></tr>
+<tr><td>片（墙）</td><td>44.4%</td><td>28.4%</td><td>0.99</td><td class="hl">→ 纤维 49%</td></tr>
+<tr><td>纤维</td><td>17.2%</td><td>38.7%</td><td>0.81</td><td class="hl">→ 结点 38%</td></tr>
+<tr><td>结点</td><td>1.2%</td><td>23.2%</td><td>0.73</td><td>—</td></tr>
+</tbody></table></div>
+<p>净质量流几乎只发生在相邻层级之间（空洞区直接流入纤维的只有 0.4%），方向一律从低密度流向高密度。这是“空洞向外推、物质在网上逐级汇聚”的定量版本。局部膨胀率也按层级单调下降：空洞区比宇宙快 11%，结点慢 27%。</p>
+<p><b>围绕我们的空洞：</b>R<sub>v</sub> 以内 76% 的体积是空洞区、22% 是片；壁上（1–1.5R<sub>v</sub>）变成 40% 空洞区、48% 片、11% 纤维；到 3R<sub>v</sub> 附近接近全盒平均（36 / 45 / 18 / 1%）。按结构类型分开看径向速度：在 1.25R<sub>v</sub> 处，空洞区里的物质仍以 147 km/s 向外流，片里是 66 km/s，纤维里几乎停住（−4 km/s），结点则以 −129 km/s 向内落。同一个半径上，物质往哪里走取决于它处在网的哪一部分。</p>
+<figure><div class="plate"><img src="fig/fig_cosmic_web.png" alt="T-web 分类切片、局部膨胀率切片、空洞周围的网组成和各类结构的径向速度" loading="lazy"></div><figcaption>从左到右：穿过最大空洞中心的 T-web 分类切片（橙圈为我们找到的空洞）；同一切片的局部膨胀率；空洞周围四类结构的体积比例随 r/R<sub>v</sub> 的变化；四类结构各自的质量加权径向速度。</figcaption></figure>
+<figure><div class="plate"><img src="fig/fig_web_flux.png" alt="四类结构之间的净质量流示意图和局部膨胀率分布" loading="lazy"></div><figcaption>左：四类结构之间的净质量流，圆的大小对应质量比例，箭头粗细对应流量；右：四类结构的局部膨胀率分布。</figcaption></figure>
+<aside><b class="warn">阈值敏感，模式不变。</b>λ<sub>th</sub> = 0 / 0.2 / 0.4 时，空洞区的体积比例是 14% / 37% / 55%，变化很大；但净流的模式不变：空洞区 → 片 57 / 51 / 46%，片 → 纤维 46 / 49 / 54%，纤维 → 结点 33 / 38 / 43%。<br><br><b>欧拉流量。</b>这是穿过此刻边界的瞬时流量。边界本身也在随时间移动，所以它不等于各类结构质量的变化率。</aside>
+</section>
+
+<section id="types">
+<h2>约 28% 的空洞被一圈正在塌缩的壳包着（S 型）</h2>
+<p>按 Δ(2R<sub>v</sub>) 的正负分类：Δ &lt; 0 的是 R 型（嵌在更大的欠密区里，“空洞里的空洞”），Δ &gt; 0 的是 S 型（被高密壳包围）。主样本中 R 型 571 个，S 型 219 个（28%）。</p>
+<ul>
+<li>S 型叠加后脊高约 1.6ρ̄，从约 1.15R<sub>v</sub> 开始向内落，最大落入速度约 −120 km/s。R 型则一直向外流。</li>
+<li>S 型比例随尺寸下降：最小几组约 0.27–0.35，R<sub>v</sub> ≈ 11 时降到 0.13。大空洞更多是 R 型。</li>
+<li>S 型的整体速度中位数 335 km/s，高于 R 型的 281 km/s：被高密壳包围的空洞更容易被周围结构拖着跑。</li>
+</ul>
+<figure><div class="plate"><img src="fig/fig_void_types.png" alt="R 型与 S 型空洞的密度、速度剖面及 S 型比例随尺寸变化" loading="lazy"></div><figcaption>R 型（蓝）与 S 型（橙）空洞的密度、速度剖面，以及 S 型比例随 R<sub>v</sub> 的变化。</figcaption></figure>
+<aside><b class="warn">阈值敏感。</b>S 型比例在 ρ &lt; 0.1 / 0.2 / 0.3ρ̄ 下分别是 8% / 28% / 45%。阈值越高空洞越大、越容易“吃到”外面的壳，所以 28% 不是一个物理常数，只能在同一阈值下做比较。</aside>
+</section>
+
+<section id="bias">
+<h2>大尺度偏袒由类型决定：S 型 b = +1.5，R 型 b = −0.8</h2>
+<p>把空洞中心当作示踪体，测它们与物质的互功率谱之比 b<sub>v</sub> = P<sub>vm</sub>/P<sub>mm</sub>（k &lt; 0.1 h/Mpc，误差为 8 个子盒的 jackknife）。b &lt; 0 表示空洞成群地出现在更大尺度的欠密区里，b &gt; 0 表示空洞位于大尺度过密区，是被挤压的“云中空洞”。</p>
+<ul>
+<li><b>全部 790 个：</b>b = −0.17 ± 0.25，与 0 一致：正负两种空洞相互抵消了。</li>
+<li><b>按尺寸分：</b>前五组（平均 R<sub>v</sub> 5.4–8.0）b 在 −0.21 到 +0.35 之间，都在 1σ 左右与 0 相容；最大一组（平均 R<sub>v</sub> 10.6）b = −1.21 ± 0.16。</li>
+<li><b>按类型分：</b>R 型 b = −0.83 ± 0.19，S 型 b = +1.55 ± 0.27。两者平均尺寸几乎一样（7.3 与 6.8 h⁻¹Mpc），偏袒却符号相反。</li>
+<li><b>按补偿程度分：</b>按 Δ(3R<sub>v</sub>) 分 6 组，从 −0.39 到 +0.52，b 从 −2.37 单调升到 +2.71，近似线性 b ≈ −0.08 + 5.8 Δ(3R<sub>v</sub>)。</li>
+</ul>
+<p>也就是说，一个空洞到 3R<sub>v</sub> 为止的局部剖面，就决定了它在几十 Mpc 尺度上怎样追踪物质。这与 Sheth &amp; van de Weygaert（2004）的“云中空洞”图像，以及 Hamaus 等（2014）提出的补偿与偏袒的关系相符，而且这里用的是纯暗物质粒子空洞，没有星系偏袒的干扰。</p>
+<figure><div class="plate"><img src="fig/fig_void_bias.png" alt="空洞偏袒随尺度、尺寸、类型和补偿程度的变化" loading="lazy"></div><figcaption>从左到右：四个尺寸组的 b(k)；大尺度 b 随 R<sub>v</sub> 的变化及 R/S 两型；R/S 两型的 b(k)；b 与补偿程度 Δ(3R<sub>v</sub>) 的关系。灰色区域为拟合所用的 k 范围。</figcaption></figure>
+<aside><b>k &gt; 0.15 处都变负。</b>在小尺度上 b(k) 反映的是空洞自身的欠密剖面，所以所有组都转为负值，与大尺度偏袒无关。<br><br><b>用处。</b>用空洞做宇宙学（空洞-星系互相关、空洞成团性）时，把 R、S 两型分开处理，信号会比混在一起强得多：混合样本的 b 几乎为 0。</aside>
+</section>
+
+<section id="evo">
+<h2>空洞每个哈勃时间流出约内部质量的 2/3</h2>
+<p>由叠加速度和连续性方程 ∂ρ/∂t = −∇·(ρv) 可以算出密度此刻的变化率。空洞内部 d ln ρ / d(H₀t) ≈ −0.65：若保持这个速率，一个哈勃时间（1/H₀ ≈ 14.4 Gyr）后内部密度降为现在的 e<sup>−0.65</sup> ≈ 52%。</p>
+<p>穿过 R<sub>v</sub> 向外的质量流，以内部质量为单位，四组分别是每哈勃时间 0.63、0.66、0.70、0.74（中位 0.68）。局部膨胀率 H<sub>loc</sub>/H₀ = 1 + v<sub>r</sub>/(H₀r) 在内部为 1.18–1.19，越过 R<sub>v</sub> 后逐渐降向 1：前三组在 1.65–2.15R<sub>v</sub> 处降到 1 以下（开始向内落），最大一组到 3R<sub>v</sub> 仍略高于 1（1.002）。</p>
+<figure><div class="plate"><img src="fig/fig_evolution.png" alt="由连续性方程算出的密度变化率和局部膨胀率随半径变化" loading="lazy"></div><figcaption>左：d ln ρ/d(H₀t)；右：局部哈勃率 H<sub>loc</sub>/H₀。</figcaption></figure>
+<aside><b>这是瞬时速率。</b>随着空洞变空，外流本身也会减弱，所以不能直接外推成“一个哈勃时间后空洞全空”。要看真实演化需要多个红移的快照。</aside>
+</section>
+
+<section id="pot">
+<h2>空洞是引力势的“山顶”，深度约 (0.15–0.21)·(H₀R<sub>v</sub>)²</h2>
+<p>在网格上用 FFT 解泊松方程 ∇²φ = (3/2)Ω<sub>m</sub>H₀²δ，按体积平均得到势剖面。中心与 3R<sub>v</sub> 处的势差为 4.5、5.8、8.7、20.2 × 10⁴ (km/s)²，与只用叠加密度做球对称积分的结果（4.9、5.3、8.7、18.8）相差 2–8%，两种独立方法相互验证。</p>
+<p>以空洞自身尺度归一化，深度为 0.149、0.153、0.169、0.210 (H₀R<sub>v</sub>)²；换算成 Φ/c² 约 5 × 10⁻⁷ 到 2.3 × 10⁻⁶。这个势场可以作为预测空洞 ISW 效应和弱透镜信号的输入，但本项目没有计算这两种信号。</p>
+<figure><div class="plate"><img src="fig/fig_potential.png" alt="空洞引力势剖面：网格体积平均、球对称泊松积分与粒子平均势的对比" loading="lazy"></div><figcaption>三种势剖面的比较。粒子加权的曲线被晕内的深势阱拉低，不能代表空洞本身的势。</figcaption></figure>
+<aside><b class="warn">一个容易踩的坑。</b>直接对快照里粒子的 Potential 字段取平均，得到的势差是 53–81 × 10⁴ (km/s)²，大了 4–15 倍。因为粒子集中在晕里，晕的深势阱占了绝对权重。势必须按体积加权。</aside>
+</section>
+
+<section id="halo">
+<h2>空洞内仍有 2–5% 的质量处在晕一样的高密区</h2>
+<p>用每个粒子的局部密度（SubfindDMDensity）做阈值：R<sub>v</sub> 以内，局部密度 &gt; 100ρ̄ 的粒子占 2.3%、2.9%、3.5%、4.5%（四组）；&gt; 10ρ̄ 的占 6.4–9.6%。越过壁后 &gt; 100ρ̄ 的比例迅速升到约 40%。空洞并不是绝对空的：里面有少量小晕，大空洞里更多。</p>
+<figure><div class="plate"><img src="fig/fig_halo_fraction.png" alt="不同局部密度阈值下的质量比例随半径变化" loading="lazy"></div><figcaption>局部密度超过 1、10、100、1000ρ̄ 的质量比例随 r/R<sub>v</sub> 的变化。</figcaption></figure>
+<aside><b>为什么有意义。</b>空洞里的星系就住在这些小晕里。它们处在一个低密、快速膨胀的环境中，是研究环境对星系形成影响的天然样本。</aside>
+</section>
+
+<section id="bulk">
+<h2>空洞整体在运动，速度和同样大小的随机区域一样</h2>
+<p>空洞中心本身的速度 V<sub>c</sub> 三个分量都是高斯分布，每个分量 σ = 199 km/s，三维均方根 345 km/s。在盒子里随机放 3000 个同样半径的球作对照，得到 205.5 km/s。<b>空洞并不比普通区域运动得慢</b>，它们只是被更大尺度的流场一起带着走。</p>
+<p>按尺寸分组，每分量 σ 为 215、198、208、197、196、180 km/s，随尺寸略降。线性理论在无限大宇宙中预测 285–265 km/s；只保留 205 h⁻¹Mpc 盒子能容纳的离散波模，预测降到约 225–250 km/s。剩余 10–15% 的差距可能来自单个盒子的宇宙方差或非线性效应，本项目没有单独检验。</p>
+<figure><div class="plate"><img src="fig/fig_bulk_motion.png" alt="空洞整体速度分量分布、速度大小与半径的关系以及与随机球和线性理论的比较" loading="lazy"></div><figcaption>左：V<sub>c</sub> 各分量的分布；中：|V<sub>c</sub>| 与 R<sub>v</sub>；右：空洞、随机球与线性理论（无限体积 / 盒内波模）。</figcaption></figure>
+<aside><b>纠正了一个早期结论。</b>最初拿空洞和无限体积线性理论比，得出“空洞运动偏慢”。加上随机球对照后发现差距来自有限盒子本身，与空洞无关。</aside>
+</section>
+
+<section id="rsd">
+<h2>红移空间：壁上的随机运动主导了观测到的形变，线性模型反推出的 f 甚至为负</h2>
+<p>观测只能用红移定距离，粒子会沿视线被挪动 v<sub>∥</sub>/H₀。分别以 x、y、z 为视线方向，把 790 个空洞叠加成红移空间的空洞-物质互相关 ξ<sup>s</sup>(s, μ)，再分解成单极矩和四极矩。实空间版本的四极矩严格为 0，作为对照。</p>
+<p>观测到的四极矩在 R<sub>v</sub> 内侧为正，在 1.45R<sub>v</sub> 处达到 −0.075，并一直保持负值到 3R<sub>v</sub>。线性模型（Cai 等 2016）和 NP19 模型（Nadathur &amp; Percival 2019）都预测壁外为正，所以拟合出的 f 是负数。原因在壁上：径向速度弥散约为峰值外流的 2.2 倍，随机运动把壁沿视线拉长（“上帝之指”效应），盖过了相干外流造成的压缩。</p>
+<div class="tbl"><table>
+<thead><tr><th>测 f 的方法（真值 0.521）</th><th>f</th><th>偏差</th></tr></thead>
+<tbody>
+<tr><td>速度剖面，线性理论</td><td>0.631 ± 0.002</td><td>+21%</td></tr>
+<tr><td>速度剖面，Bernardeau</td><td class="hl">0.496 ± 0.001</td><td>−5%</td></tr>
+<tr><td>RSD 四极矩，线性（Cai+16）</td><td>−0.21 ± 0.03</td><td>—</td></tr>
+<tr><td>RSD 四极矩，空洞中心不动</td><td>−0.29 ± 0.02</td><td>—</td></tr>
+<tr><td>RSD 多极矩，NP19</td><td>−0.45 ± 0.05</td><td>—</td></tr>
+<tr><td>RSD GSM：Bernardeau 平均速度 + 实测弥散</td><td>0.24 ± 0.03</td><td>−53%</td></tr>
+<tr><td>RSD 流模型：Bernardeau 平均速度 + 实测速度分布</td><td>0.15 ± 0.04</td><td>−71%</td></tr>
+</tbody></table></div>
+<p><b>为什么带弥散的模型也找不回 f。</b>不调任何参数、直接用实测平均速度和弥散做高斯流模型（GSM），χ²/点 = 22.6；把高斯换成实测的径向速度分布，降到 3.9。壁上速度分布的超额峰度为 3.2（高斯为 0），是重尾的多流分布。但一旦把实测平均速度换成理论公式、让 f 自由，χ²/点 回到约 10，f 被压到 0.15–0.28（用线性平均速度时 GSM 为 0.28 ± 0.04）。这是因为壁外的平均速度本来就低于线性和 Bernardeau 公式（见“普适关系”一节），拟合只能靠降低 f 来补偿。</p>
+<p><b>结论。</b>对于用暗物质粒子、陡壁球形找法定义的空洞，红移空间畸变里的 f 信息被壁上的非高斯随机运动和非线性平均流淹没了。直接从速度剖面测 f（Bernardeau，−5%）远比从 RSD 测可靠。观测分析用星系或晕作示踪体、用分水岭找法，壁更平滑、弥散更小，这个问题应当轻得多，但本项目没有验证这一点。</p>
+<figure><div class="plate"><img src="fig/fig_rsd.png" alt="红移空间空洞的二维图、单极矩、四极矩和多种方法测得的 f" loading="lazy"></div><figcaption>从左到右：红移空间（实线）与实空间（虚线）的空洞密度等值线；单极矩；四极矩与各种模型；七种方法测得的 f，竖线为真值。</figcaption></figure>
+<aside><b>方法本身经过检验。</b>在 27 个速度已知的模拟空洞上，同一套代码在无弥散时 NP19 找回 f = 0.560（输入 0.521）；加入 250 km/s 高斯弥散后，GSM 自由拟合找回 0.521 ± 0.021。所以真实数据里的负 f 是数据本身的性质，不是程序错误。<br><br><b>理想条件。</b>实测速度分布在观测中无法直接得到，这里是“已知全部真相”时的检验。超出 ±800 km/s 的速度被并入端点格，所以峰度是下限。</aside>
+</section>
+
+<section id="hsw">
+<h2>经典 HSW 剖面公式不适合球形找法得到的空洞</h2>
+<p>Hamaus 等（2014）的 HSW 公式是为分水岭（watershed）空洞设计的。拟合我们的叠加剖面，χ²/dof 为 33、34、25、43，参数撞到边界（α ≈ 15，s ≈ 3）。原因在方法本身：球形找法规定 Δ(R<sub>v</sub>) = −0.8，在 R<sub>v</sub> 处人为制造了一道陡壁，平滑的 HSW 函数无法描述。</p>
+<p>因此改用与模型无关的描述量：中心密度 0.10–0.11ρ̄；脊高（1.3–2.5R<sub>v</sub> 的平均 ρ/ρ̄ − 1）从小空洞的 +0.08 降到最大一组的 −0.09；Δ(3R<sub>v</sub>) 从约 0 降到 −0.10。</p>
+<figure><div class="plate"><img src="fig/fig_hsw_fit.png" alt="HSW 公式拟合、残差和与模型无关的剖面描述量" loading="lazy"></div><figcaption>左：差分进化全局拟合；中：残差，最大偏差集中在 R<sub>v</sub> 附近；右：形状描述量随尺寸的变化。</figcaption></figure>
+</section>
+
+<section id="robust">
+<h2>换阈值：速度规律稳健，空洞数目和类型不稳健</h2>
+<p>用 ρ &lt; 0.1、0.2、0.3ρ̄ 三种阈值重跑整套流程：</p>
+<div class="tbl"><table>
+<thead><tr><th>阈值</th><th>空洞数</th><th>中位 R<sub>v</sub></th><th>最大 R<sub>v</sub></th><th>中心密度</th><th>S 型比例</th><th>f（Bernardeau）</th></tr></thead>
+<tbody>
+<tr><td>0.1ρ̄</td><td>607</td><td>5.23</td><td>10.5</td><td>0.071</td><td>8%</td><td>0.504</td></tr>
+<tr><td>0.2ρ̄</td><td>790</td><td>6.55</td><td>17.1</td><td>0.111</td><td>28%</td><td>0.496</td></tr>
+<tr><td>0.3ρ̄</td><td>746</td><td>7.21</td><td>25.0</td><td>0.144</td><td>45%</td><td>0.478</td></tr>
+</tbody></table></div>
+<p>以 r/R<sub>v</sub> 为横轴的速度剖面形状和 v–Δ 普适关系在三种阈值下几乎重合；空洞个数、大小、S 型比例则强烈依赖阈值。结论：动力学规律可信，统计量必须注明阈值。</p>
+<figure><div class="plate"><img src="fig/fig_robustness.png" alt="三种阈值下的密度剖面、速度剖面、v–Δ 关系和增长率反推" loading="lazy"></div><figcaption>三种阈值的密度、速度、v–Δ 关系与 f 反推。</figcaption></figure>
+<h3>空洞尺寸函数：与理论不符，是待解决的问题</h3>
+<p>累积数密度 n(&gt;R<sub>v</sub>) 比 SvdW（2004）和 Vdn（Jennings 等 2013）两种模型都平。在 R<sub>min</sub> + 1 处，与 Vdn 之比为 32 / 3.2 / 1.09（三种阈值），与 SvdW 之比为 3.24 / 0.65 / 0.33。可能的原因：重新定心时“使 R<sub>v</sub> 最大”会系统性放大半径；严格不重叠会丢掉小空洞；而且 ρ &lt; 0.1ρ̄ 已超出球形模型壳层交叉前的适用范围。</p>
+<figure><div class="plate"><img src="fig/fig_void_size_function.png" alt="三种阈值下的空洞尺寸函数与 SvdW、Vdn 模型比较" loading="lazy"></div><figcaption>空洞尺寸函数：阶梯线为模拟，虚线为 Vdn，点线为 SvdW，颜色对应阈值。</figcaption></figure>
+<aside><b class="warn">尚未解决。</b>这一部分只做了比较，没有找到确切原因。建议在报告中作为开放问题提出，而不是结论。</aside>
+</section>
+
+<section id="valid">
+<h2>验证：13 项已知答案测试和 8 项交叉核对全部通过</h2>
+<p>每个新计算模块都先在答案已知的合成数据上测试（<code>scripts/15_validate.py</code>，结果在 <code>validation_summary.json</code>），再与独立脚本的结果交叉核对。</p>
+<div class="tbl"><table>
+<thead><tr><th>已知答案测试</th><th style="text-align:left">应得</th><th style="text-align:left">实得</th></tr></thead>
+<tbody>
+<tr><td>CIC 分配</td><td style="text-align:left">质量、动量守恒</td><td style="text-align:left">误差 0 / 6 × 10⁻¹⁸</td></tr>
+<tr><td>T-web 分类</td><td style="text-align:left">球 / 柱 / 片 / 负球 → 结点 / 纤维 / 片 / 空洞区</td><td style="text-align:left">4 / 4 正确</td></tr>
+<tr><td>速度散度</td><td style="text-align:left">正弦流解析解；匀速流为 0</td><td style="text-align:left">相对误差 3 × 10⁻⁸；10⁻¹⁵</td></tr>
+<tr><td>质量流矩阵</td><td style="text-align:left">构造边界的流量 1280</td><td style="text-align:left">1280.0</td></tr>
+<tr><td>偏袒估计量</td><td style="text-align:left">按物质抽样 b = 1；随机点 b = 0</td><td style="text-align:left">1.01 ± 0.31；−0.01 ± 0.26</td></tr>
+<tr><td>红移空间：实空间剖面</td><td style="text-align:left">还原输入剖面</td><td style="text-align:left">最大偏差 0.018（泊松 0.034）</td></tr>
+<tr><td>红移空间：无弥散模拟</td><td style="text-align:left">GSM、流模型吻合；NP19 接近 0.521</td><td style="text-align:left">χ²/点 0.69、0.61；f = 0.560</td></tr>
+<tr><td>红移空间：加 250 km/s 弥散</td><td style="text-align:left">GSM、流模型吻合并找回 f</td><td style="text-align:left">χ²/点 0.83、0.78；f = 0.521、0.523</td></tr>
+</tbody></table></div>
+<div class="tbl"><table>
+<thead><tr><th>交叉核对</th><th style="text-align:left">结果</th></tr></thead>
+<tbody>
+<tr><td>03 与 05 的计数、径向速度</td><td style="text-align:left">完全一致（差 10⁻¹¹ km/s）</td></tr>
+<tr><td>12 实空间剖面 vs 03</td><td style="text-align:left">完全一致</td></tr>
+<tr><td>Δ(R<sub>v</sub>) vs 定义值 −0.8</td><td style="text-align:left">−0.794（5–95%：−0.81 至 −0.77）</td></tr>
+<tr><td>11 网格径向速度 vs 03 粒子</td><td style="text-align:left">0.85R<sub>v</sub>：124 vs 125 km/s；2.55R<sub>v</sub>：−11.8 vs −11.8</td></tr>
+<tr><td>11 网格 H<sub>loc</sub> vs 粒子 H<sub>loc</sub>（中心）</td><td style="text-align:left">1.19 vs 1.19–1.20</td></tr>
+<tr><td>全盒平均速度散度</td><td style="text-align:left">0（严格）</td></tr>
+<tr><td>网格总粒子数</td><td style="text-align:left">244,140,625 = 625³，全部粒子都用上</td></tr>
+<tr><td>随机球平均密度</td><td style="text-align:left">0.988（期望 1，统计误差约 0.02）</td></tr>
+</tbody></table></div>
+<p><b>检验中发现并已修正的错误：</b></p>
+<ol>
+<li>平滑核在 k = 0 处被错误压低到 0.135，速度散度完全错误。修正后重跑；T-web、质量流等不依赖平滑速度的结果不受影响。</li>
+<li>“无弥散 GSM”的高斯宽度小于积分步长，数值不可靠，已加密积分网格。</li>
+<li>实测分布流模型最初丢掉了壳层内平均速度的梯度，无弥散模拟测试失败（χ²/点 = 68），修正后为 0.61。</li>
+<li>报告初稿中有几句超出数据的措辞（各组转为向内落的位置、R<sub>v</sub> 外的 H<sub>loc</sub>、两处未经检验的原因解释），已按实际输出改正或注明“未检验”。</li>
+</ol>
+</section>
+
+<section id="next">
+<h2>局限与下一步</h2>
+<ul>
+<li><b>只有 z = 0 一个快照。</b>“空洞怎样演化”目前只能从连续性方程推断瞬时速率。下载 z ≈ 0.5、1、2 的快照（每个约 8.2 GB）就能直接比较剖面随时间的变化，并检验 f(z)。</li>
+<li><b>分辨率。</b>TNG300-3 粒子质量 3 × 10⁹ M☉/h，最小的空洞里粒子较少。可以用 TNG300-2 / -1 或 TNG100 的子体积检查小尺度结果是否收敛。</li>
+<li><b>找法依赖。</b>HSW 失效和尺寸函数偏差都指向球形找法本身。用分水岭方法（VIDE / REVOLVER）重找一遍，是判断哪些结论属于物理、哪些属于方法的最直接办法。</li>
+<li><b>误差估计。</b>剖面的误差目前是组内标准误（偏袒用了子盒 jackknife，红移空间用了空洞 jackknife）。把盒子切成 8 或 27 个子块做 jackknife，会给出包含宇宙方差的更可靠误差。</li>
+<li><b>红移空间在星系示踪体上重做。</b>暗物质粒子空洞的 RSD 被壁上弥散主导；用晕作示踪体、分水岭找法重做，才能判断这个问题在观测中有多严重。</li>
+<li><b>向观测靠拢。</b>用晕（或 TNG 全物理版本里的星系）代替暗物质粒子做示踪体，并在红移空间重做，就能直接对应 SDSS、DESI 的空洞分析。</li>
+</ul>
+</section>
+
+<section id="repro">
+<h2>复现：15 个脚本，主流程一条命令</h2>
+<p>代码在 <code>scripts/</code>，输出在 <code>output/TNG300-3-Dark/</code>。粒子相关的步骤（01–03、05、06、08、11、12）在服务器上并行运行（Linux 下自动用 min(核数, 32) 个进程，可用 <code>NPROC</code> 改）；07、09、10、13、14、15 只读结果文件，在本地运行。</p>
+<div class="tbl"><table>
+<thead><tr><th>脚本</th><th style="text-align:left">内容</th></tr></thead>
+<tbody>
+<tr><td>01_density_grid.py</td><td style="text-align:left">CIC 密度网格 256³</td></tr>
+<tr><td>02_find_voids.py</td><td style="text-align:left">球形欠密度找空洞</td></tr>
+<tr><td>03_profiles.py</td><td style="text-align:left">叠加密度、速度剖面</td></tr>
+<tr><td>04_plot.py</td><td style="text-align:left">两张基本图和切片</td></tr>
+<tr><td>05_extended_profiles.py</td><td style="text-align:left">弥散、势、局部密度、相空间直方图</td></tr>
+<tr><td>06_flow_field.py</td><td style="text-align:left">典型空洞流场图</td></tr>
+<tr><td>07_profile_analysis.py</td><td style="text-align:left">HSW、普适关系、类型、整体运动、演化</td></tr>
+<tr><td>08_random_spheres.py</td><td style="text-align:left">随机球对照</td></tr>
+<tr><td>09_extended_analysis.py</td><td style="text-align:left">弥散、势、晕比例、相空间图</td></tr>
+<tr><td>10_robustness_vsf.py</td><td style="text-align:left">阈值检验与尺寸函数</td></tr>
+<tr><td>11_cosmic_web.py</td><td style="text-align:left">质量/动量网格、T-web 分类、网组成、质量流（服务器）</td></tr>
+<tr><td>12_rsd_stack.py</td><td style="text-align:left">三个视线方向的红移空间叠加（服务器）</td></tr>
+<tr><td>13_void_bias.py</td><td style="text-align:left">空洞偏袒与补偿关系（本地）</td></tr>
+<tr><td>14_web_rsd_plots.py</td><td style="text-align:left">宇宙网、红移空间的模型拟合与作图（本地）</td></tr>
+<tr><td>15_validate.py</td><td style="text-align:left">13 项已知答案测试（本地，约 6 分钟）</td></tr>
+</tbody></table></div>
+<div class="codebox"><button class="copy" type="button" data-for="cmd">复制</button><pre id="cmd"><code>bash scripts/run_all.sh                       # 01–04 主流程
+cd scripts
+python 05_extended_profiles.py && python 06_flow_field.py && python 08_random_spheres.py
+python 07_profile_analysis.py && python 09_extended_analysis.py
+for dv in 0.1 0.3; do TAG=dv$dv DELTA_V=$dv python 02_find_voids.py && TAG=dv$dv python 03_profiles.py; done
+python 10_robustness_vsf.py
+python 11_cosmic_web.py && NPROC=96 python 12_rsd_stack.py      # 服务器
+python 13_void_bias.py && python 14_web_rsd_plots.py            # 本地
+python 15_validate.py                                           # 验证</code></pre></div>
+</section>
+</main>
+<footer class="wrap">数据：IllustrisTNG 公开数据（Nelson et al. 2019）。所有数值均来自本项目脚本的实际输出，误差除注明外为统计误差。</footer>
+
+<script>
+{
+const G=[{lo:5.0,hi:5.8,n:198,rho:[0.097,0.103,0.111,0.117,0.129,0.14,0.162,0.187,0.225,0.293,0.533,0.715,0.823,0.928,1.025,1.025,1.04,1.056,1.057,1.093,1.099,1.072,1.068,1.019,1.025,1.033,1.003,0.992,0.985,0.985],vr:[9.4,17.5,27.5,37.1,46.4,55.2,62.4,67.2,70.1,63.8,43.4,31.1,27.2,20.9,15.4,9.8,8.4,0.5,-1.7,-6.0,-5.4,-9.8,-13.5,-13.4,-11.6,-12.5,-16.8,-18.5,-17.7,-20.7]},{lo:5.8,hi:6.6,n:196,rho:[0.101,0.106,0.115,0.12,0.135,0.15,0.169,0.189,0.216,0.288,0.541,0.734,0.887,0.98,1.077,1.114,1.11,1.09,1.089,1.118,1.084,1.074,1.082,1.091,1.059,1.083,1.094,1.093,1.098,1.108],vr:[9.6,19.6,31.1,42.5,51.9,61.0,69.3,76.8,82.1,75.8,51.3,36.8,25.2,17.2,10.2,2.9,-4.3,-9.7,-10.2,-14.2,-12.7,-13.0,-18.5,-22.2,-23.6,-24.4,-33.9,-34.2,-39.0,-40.6]},{lo:6.6,hi:7.9,n:198,rho:[0.102,0.112,0.116,0.121,0.131,0.146,0.162,0.183,0.219,0.287,0.556,0.777,0.922,0.983,0.988,1.012,1.025,1.013,1.005,0.989,0.994,1.008,1.021,1.016,1.017,1.01,0.992,0.986,1.014,1.02],vr:[10.7,23.4,36.8,49.6,62.4,73.8,84.1,92.7,98.7,94.8,65.1,46.8,40.1,31.0,28.2,21.5,16.8,13.4,10.8,9.0,5.7,-1.0,-4.1,-5.5,-9.3,-8.0,-5.7,-5.5,-8.5,-9.2]},{lo:7.9,hi:17.1,n:198,rho:[0.129,0.121,0.123,0.13,0.141,0.156,0.17,0.189,0.215,0.268,0.504,0.663,0.821,0.837,0.88,0.897,0.951,0.954,0.98,0.981,1.001,1.01,1.007,0.998,1.013,1.007,1.007,0.991,0.976,0.992],vr:[15.6,32.2,49.5,66.9,83.6,99.3,114.6,128.3,139.3,143.3,120.7,104.7,92.3,83.0,74.3,68.0,64.7,55.7,48.9,45.7,40.3,34.4,31.9,31.2,27.6,21.0,15.9,10.9,15.4,11.0]}];
+const R=G[0].rho.map((_,i)=>0.05+0.1*i);
+const COL=['var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
+document.getElementById('leg').innerHTML=G.map((g,i)=>`<span><i style="background:${COL[i]}"></i>R<sub>v</sub> ${g.lo.toFixed(1)}–${g.hi.toFixed(1)} h⁻¹Mpc（${g.n} 个）</span>`).join('');
+const charts=[
+ {s:document.getElementById('cRho'),key:'rho',y0:0,y1:1.2,ticks:[0,0.2,0.4,0.6,0.8,1.0,1.2],ref:1,ylab:'ρ/ρ̄',ann:{x:1.06,y:0.24,t:'R<tspan baseline-shift="sub" font-size="10">v</tspan> 处陡升到平均密度',anchor:'start'}},
+ {s:document.getElementById('cV'),key:'vr',y0:-50,y1:150,ticks:[-50,0,50,100,150],ref:0,ylab:'km/s',ann:{x:0.92,y:143.3,t:'峰值 143 km/s',anchor:'start'}}
+];
+const draw=c=>{
+ const s=c.s,W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const m={l:46,r:12,t:12,b:38},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const X=x=>m.l+x/3*iw,Y=y=>m.t+(c.y1-y)/(c.y1-c.y0)*ih;
+ const narrow=W<420;
+ let h='';
+ for(const t of c.ticks){h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)" stroke-width="1"/><text x="${m.l-8}" y="${Y(t)+4}" text-anchor="end">${t}</text>`}
+ h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(c.ref)}" y2="${Y(c.ref)}" stroke="var(--mut)" stroke-width="1.2"/>`;
+ const xt=narrow?[0,1,2,3]:[0,0.5,1,1.5,2,2.5,3];
+ for(const t of xt){h+=`<text x="${X(t)}" y="${H-m.b+18}" text-anchor="middle">${t}</text>`}
+ h+=`<text x="${m.l+iw/2}" y="${H-4}" text-anchor="middle">r / R<tspan baseline-shift="sub" font-size="10">v</tspan></text>`;
+ h+=`<text x="${m.l+4}" y="${m.t+12}" text-anchor="start">${c.ylab}</text>`;
+ h+=`<line x1="${X(1)}" x2="${X(1)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mut)" stroke-dasharray="3 4"/>`;
+ G.forEach((g,i)=>{const d=g[c.key].map((v,j)=>`${j?'L':'M'}${X(R[j]).toFixed(1)},${Y(v).toFixed(1)}`).join('');h+=`<path d="${d}" fill="none" stroke="${COL[i]}" stroke-width="${i===3?2.6:2}" stroke-linejoin="round"/>`});
+ const a=c.ann,ax=X(a.x)+8,ay=Y(a.y);
+ h+=`<text class="ann" x="${ax}" y="${ay+4}" text-anchor="${a.anchor}">${a.t}</text>`;
+ s.innerHTML=h;
+};
+const ro=new ResizeObserver(()=>charts.forEach(draw));
+charts.forEach(c=>ro.observe(c.s));
+charts.forEach(draw);
+for(const b of document.querySelectorAll('.copy')){b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.for).textContent;navigator.clipboard.writeText(t).then(()=>{b.textContent='已复制';setTimeout(()=>b.textContent='复制',1500)}).catch(()=>{b.textContent='请手动选择';setTimeout(()=>b.textContent='复制',1800)})})}
+}
+</script>
+</body>
+</html>
