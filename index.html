@@ -87,8 +87,8 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 <p class="meta">IllustrisTNG · TNG300-3-Dark · 快照 99（z = 0）· 纯暗物质 N 体模拟</p>
 <h1>空洞内部比宇宙快约 19% 膨胀，物质被推向又热又密的壁</h1>
 <p class="lede">在 2.44 亿个暗物质粒子中找到 790 个球形空洞（ρ &lt; 0.2ρ̄），把它们按尺寸分组叠加后，测量密度、径向速度、速度弥散随 r/R<sub>v</sub> 的变化。空洞内部是一股冷的、近乎均匀膨胀的单流，速度在 0.9 R<sub>v</sub> 处达到峰值；越过 R<sub>v</sub> 后速度骤降、弥散升到约 200 km/s。速度与密度满足一条与尺寸无关的普适关系，用非线性 Bernardeau 模型可从中反推出增长率 f，偏差约 5%，而线性理论高估约 21%。放到宇宙网里看，每个哈勃时间约一半的空洞区质量流入片，片又流入纤维，纤维流入结点；在红移空间里，壁上的随机运动盖过相干外流，使常用的线性 RSD 模型完全失效。所有新计算模块都通过了 13 项已知答案的测试。</p>
-<p class="lede">第二阶段用自己写的 N 体代码（CPU 版，以及移植到 GPU 的 500 h⁻¹Mpc 大体积版）共跑了 70 个宇宙做对照实验，得到九个新结果：空洞外流被宇宙网“屏蔽”，只有空洞区物质按理论外流；红移空间模型的失败首先来自把弥散不同的空洞叠在一起；跟踪粒子看到的质量交换比边界通量多 14–21%；去掉落入稠密结构的壳层后，标定关系才真正测到 f；只用 T-web 空洞区物质（事先固定，没有可调阈值）的标定，在 15 个独立检验宇宙和 TNG 上推出的 f rms 偏差 1.8%、最大 3.9%，对 σ<sub>8</sub> 的残余依赖仅 σ<sub>8</sub><sup>−0.15</sup>，示踪体稀疏到 10⁻² (h/Mpc)³ 时仍保持；换成接近观测的条件（晕示踪体、只有视线速度、在红移空间找空洞）后，主要噪声变成大尺度潮汐切变，只减去其无迹部分就能把误差降到原来的 1/3 到 1/4。这个修正随后在 TNG300-1 的真实星系和仿真巡天（径向视线、有边界、有卫星星系）上再次检验，并用事先写定标准、从未用过的随机种子确认：它有效，但没有第一轮看上去那么强，单个巡天的散布从约 10–11% 降到约 6%，即减少四到五成。实际收益取决于距离误差：每个星系误差 5–10% 时，f 的误差减少约三到四成；误差 20%（目前的 Tully–Fisher / 基本面水平）时只减少约两成。</p>
-<p class="lede">最新的两个结果：<b>外流为什么变慢，大部分可以用周围片和纤维自己的引力来解释</b>（没有可调幅度，在 15 个自建宇宙和 TNG300-1 上解释了各类结构之间差异的 76–93%，只看当地密度只有 27–45%）。平均来看，“线性理论 + 当地引力”能解释 1–2R<sub>v</sub> 处外流不足的 85–100%；星系同样受影响，在这个范围里用常用公式，f 会偏低约 15–17%；按尺度分段修正周围的流动后，f 的误差在 48 块全新体积上从 8.9% 降到 4.5%，但距离误差到 10% 以上时，仍不如常规的速度场对比法。</p>
+<p class="lede">第二阶段用自己写的 N 体代码（CPU 版，以及移植到 GPU 的 500 h⁻¹Mpc 大体积版）共跑了 85 个宇宙做对照实验，得到十个新结果：空洞外流被宇宙网“屏蔽”，只有空洞区物质按理论外流；红移空间模型的失败首先来自把弥散不同的空洞叠在一起；跟踪粒子看到的质量交换比边界通量多 14–21%；去掉落入稠密结构的壳层后，标定关系才真正测到 f；只用 T-web 空洞区物质（事先固定，没有可调阈值）的标定，在 15 个独立检验宇宙和 TNG 上推出的 f rms 偏差 1.8%、最大 3.9%，对 σ<sub>8</sub> 的残余依赖仅 σ<sub>8</sub><sup>−0.15</sup>，示踪体稀疏到 10⁻² (h/Mpc)³ 时仍保持；换成接近观测的条件（晕示踪体、只有视线速度、在红移空间找空洞）后，主要噪声变成大尺度潮汐切变，只减去其无迹部分就能把误差降到原来的 1/3 到 1/4。这个修正随后在 TNG300-1 的真实星系和仿真巡天（径向视线、有边界、有卫星星系）上再次检验，并用事先写定标准、从未用过的随机种子确认：它有效，但没有第一轮看上去那么强，单个巡天的散布从约 10–11% 降到约 6%，即减少四到五成。实际收益取决于距离误差：每个星系误差 5–10% 时，f 的误差减少约三到四成；误差 20%（目前的 Tully–Fisher / 基本面水平）时只减少约两成。</p>
+<p class="lede">最新的三个结果：<b>外流为什么变慢，大部分可以用周围片和纤维自己的引力来解释</b>（没有可调幅度，在 15 个自建宇宙和 TNG300-1 上解释了各类结构之间差异的 76–93%，只看当地密度只有 27–45%）。平均来看，“线性理论 + 当地引力”能解释 1–2R<sub>v</sub> 处外流不足的 85–100%；星系同样受影响，在这个范围里用常用公式，f 会偏低约 15–17%；按尺度分段修正周围的流动后，f 的误差在 48 块全新体积上从 8.9% 降到 4.5%，但距离误差到 10% 以上时，仍不如常规的速度场对比法。<b>改成先求物质从哪里来、再算速度之后，物质外流推出的 f，偏差从 8.5–9.8% 降到 1.6–2.5%</b>，单个空洞的预测与实测相关 0.97 以上；只用星系时，在由星系找到的大空洞里还剩最多约 5% 的偏差，出在由星系推物质分布这一步。</p>
 <div class="figs">
 <div><b>790</b><span>个空洞，R<sub>v</sub> 5.0–17.1，中位 6.55 h⁻¹Mpc</span></div>
 <div><b>1.19 H₀</b><span>空洞内部的局部膨胀率</span></div>
@@ -283,7 +283,7 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 </section>
 
 <section id="explore">
-<h2>第二阶段：自己跑模拟做对照实验，得到九个新结果</h2>
+<h2>第二阶段：自己跑模拟做对照实验，得到十个新结果</h2>
 <p>TNG 只有一种宇宙学，所以没法回答“一个测 f 的方法是否真的随 f 变化”。为此我自己写了一个粒子-网格（PM）N 体代码（<code>scripts/pm_sim.py</code>：2LPT 初始条件、FastPM 积分格式、256³ 粒子、512³ 网格、205 h⁻¹Mpc 盒子），在本机跑了 5 个<b>配对宇宙</b>。它们用同一组随机初始涨落，只改变一个参数：</p>
 <div class="tbl"><table>
 <thead><tr><th>模拟</th><th>Ω<sub>m</sub></th><th>σ<sub>8</sub></th><th>真 f</th><th>空洞数</th><th>中位 R<sub>v</sub></th><th>作用</th></tr></thead>
@@ -552,7 +552,7 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 </tbody></table></div>
 <ul>
 <li><b>只看壁附近（1–2R<sub>v</sub>），星系给出的 f 偏低 15–17%，晕偏低约 14–22%。</b>加上当地引力后，星系的偏差减少约一半，误差也减半。</li>
-<li><b>用全部范围时“没有偏差”是巧合。</b>加上引力后反而是 0.89–0.91，说明原来内外两段的偏差互相抵消。修正的好处是换范围时结果一致，不再从 0.83 跳到 1.01；剩下约 7–11% 的偏低还没有解决。</li>
+<li><b>用全部范围时“没有偏差”是巧合。</b>加上引力后反而是 0.89–0.91，说明原来内外两段的偏差互相抵消。修正的好处是换范围时结果一致，不再从 0.83 跳到 1.01；剩下约 7–11% 的偏低，结果十找到了原因。</li>
 <li><b>更正过一次解读。</b>最初把引力项和外流一起拟合，误差降到三分之一；但那样 f 的信息大部分来自引力项，等于常规的速度场对比。上表只用外流这一个模板来测 f。</li>
 </ul>
 <figure><div class="plate"><img src="fig/fig_formula.png" alt="平均差距被解释的比例、逐空洞的潮汐修正与实测、TNG300-1 星系推出的 f" loading="lazy"></div><figcaption>(a) 1–2R<sub>v</sub> 处平均差距被三种组合解释多少，每点一个宇宙，星号为 TNG300-1；(b) 每点一个空洞：横轴为预测的潮汐修正，纵轴为实测外流与球对称公式之差，虚线为理论，橙线为按空洞体积加权的拟合；(c) TNG300-1：只用空洞外流推出的 f，橙色为常用公式，蓝色为加上由星系重建的当地引力，实心为 1–2R<sub>v</sub>，空心为 0.3–3R<sub>v</sub>。</figcaption></figure>
@@ -577,6 +577,59 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 <li><b>用真实数据的可行性。</b>按 SDSS 本动速度星表的天区、深度和约 23% 的距离误差做了预估：能否以 3σ 以上看到空洞外流，取决于星系数密度，2 × 10⁻³ 时约 3.8σ，10⁻³ 时约 2.5σ。预估没有计入密度随距离下降、Malmquist 偏差和零点误差，所以偏乐观。目前还没有使用真实数据。</li>
 </ul>
 <figure><div class="plate"><img src="fig/fig_flow.png" alt="剩余误差的来源、48 块新体积推出的 f、距离误差下各方法的误差" loading="lazy"></div><figcaption>(a) 修正后 f 的方差来自哪里：橙色为旧修正，绿色为新修正；(b) 48 块全新体积各自推出的 f，黑线为平均；(c) 各方法的误差随距离误差的变化。</figcaption></figure>
+<h3>结果十：先算物质从哪里来，再算速度——公式的偏差基本消除，剩下的出在“由星系推物质”这一步</h3>
+<p>结果八的修正（线性理论 + 当地引力）还会把 f 测低 7–11%。拆开看，问题不在引力那一项，而在壳层的平均外流：线性理论把 1–2R<sub>v</sub> 处的平均外流多算了约 10%。原因有两个。约 2 h⁻¹Mpc 以下的致密团块内部已经平衡，不再推动外流，线性理论却照样计入；片和纤维又使速度不再只由密度决定。</p>
+<p><b>新做法分两步，没有拟合参数。</b>第一步，假设物质最初均匀分布，沿无旋的位移搬到今天的位置，由质量守恒解出位移势 χ（最优输运，即 Monge–Ampère 方程）。第二步，由 χ 算速度散度：</p>
+<div class="eq">det(I − ∂ᵢ∂ⱼχ) = 1 + δ ，　 −∇·v / (f H₀) = −∇²χ + ½ M₂(∂ᵢ∂ⱼχ)</div>
+<p>M₂ 是第二不变量。周围是球对称时，它正好还原 Bernardeau 公式；物质只沿一个方向聚集（片）时，它正好还原线性理论。系数 ½ 由球对称情形定死。需要选的只有平滑尺度，用 5 个开发宇宙选定，然后锁定代码，再去看另外 10 个自建宇宙和 TNG300-1。</p>
+<div class="tbl"><table>
+<thead><tr><th style="text-align:left">物质，11 个检验模拟，推出的 f 的 rms 偏差</th><th>1–2R<sub>v</sub></th><th>0.3–3R<sub>v</sub></th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">球对称公式</td><td>15.5%</td><td>4.5%</td></tr>
+<tr><td style="text-align:left">线性理论 + 当地引力（结果八）</td><td>8.5%</td><td>9.8%</td></tr>
+<tr><td style="text-align:left">新方法</td><td class="hl">2.5%</td><td class="hl">1.6%</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>事先写定的 4 条标准全部通过。</b>包括结果八没过的那条（两个范围都 &lt; 5%），以及 TNG300-1 单独检验：推出的 f 是真值的 1.02 倍和 1.01 倍。</li>
+<li><b>单个空洞也对得上。</b>外流比球对称公式弱多少，预测与实测的相关系数为 0.97–0.99，斜率 0.88–1.07（结果八的二阶公式是 0.75–0.84 和 0.32–0.75）。先扣掉空洞深浅和大小能解释的部分，相关仍有 0.95–0.97；换成条件最接近的另一个空洞，只剩约 0。</li>
+<li><b>弃用过一个“碰巧对”的版本。</b>在每一点各自套球对称公式，平均值也能对上，但逐个空洞的方向是反的（相关 −0.3），所以没有采用。</li>
+<li><b>空洞内部仍有偏差。</b>只用 0.3–1R<sub>v</sub> 时，推出的 f 偏高 6–12%，来自平滑抹平了空洞边缘。</li>
+</ul>
+<h4>只用星系时：TNG 通过，稀疏样本没有通过</h4>
+<p>把物质密度换成“星系密度 / 偏袒”，空洞深度、重建和加权模板全部只来自星系。TNG300-1 的真实星系（用 10⁻² (h/Mpc)³ 的样本重建）：</p>
+<div class="tbl"><table>
+<thead><tr><th style="text-align:left">推出的 f / 真 f</th><th>1–2R<sub>v</sub>，常用公式</th><th>加引力</th><th>新方法</th><th>0.3–3R<sub>v</sub>，常用公式</th><th>加引力</th><th>新方法</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">星系，10⁻³ (h/Mpc)³</td><td>0.77±0.05</td><td>0.86±0.02</td><td class="hl">1.00±0.03</td><td>0.97±0.04</td><td>0.87±0.01</td><td class="hl">1.00±0.01</td></tr>
+<tr><td style="text-align:left">星系，3 × 10⁻³</td><td>0.80±0.04</td><td>0.89±0.02</td><td class="hl">1.00±0.02</td><td>0.97±0.03</td><td>0.88±0.01</td><td class="hl">1.00±0.01</td></tr>
+<tr><td style="text-align:left">星系，10⁻²</td><td>0.82±0.03</td><td>0.90±0.02</td><td class="hl">1.00±0.01</td><td>0.98±0.03</td><td>0.90±0.01</td><td class="hl">1.01±0.01</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>TNG300-1 达到了标准，但数字好得有运气成分。</b>稀疏星系有两个相反的系统误差：重建时每个星系会把空洞中心拉向自己，使结果偏高；模板和重建用了同一批星系的噪声，使结果偏低。改成一半星系重建、另一半检验，得到 0.95 和 0.98–0.99，不再是 1.00–1.01。</li>
+<li><b>52 个仿真盒子没有通过。</b>星系密度降到 10⁻³ 时，4 条标准只过了 TNG 那一条。1–2R<sub>v</sub> 处五个宇宙学的平均从 0.95 到 1.15，σ<sub>8</sub> 低、偏袒强的宇宙偏得最多；rms 只从旧修正的 9.5% 降到 7.8%；用 0.3–3R<sub>v</sub> 时好一些，从 11.1% 降到 3.3%。</li>
+<li><b>空洞也由星系来找时</b>（R<sub>v</sub> &gt; 15 h⁻¹Mpc，更接近观测），15 个已有的盒子里最大偏差 5.7%，标准是 &lt; 5%，也差一点没过。</li>
+</ul>
+<h4>用 15 个全新宇宙确认偏差出在哪一步</h4>
+<p>同样这些星系，如果改用全部物质来重建，偏差就基本消失；只把物质抽稀到和星系一样的信噪比，也没有问题。所以剩下的误差应当不在速度公式，而在“由星系推物质分布”。可能的原因有两个：星系最空只能空到没有，除以偏袒 b 后，物质亏损最多只能算到 −1/b，外流被低估；由星系找到的空洞又偏爱星系恰好少的地方，外流被高估。为了确认，另外跑了 15 个从没用过的宇宙（每个宇宙学 3 个种子），标准在模拟跑完之前写定，4 条过了 3 条：</p>
+<div class="tbl"><table>
+<thead><tr><th style="text-align:left">推出的 f / 真 f（由星系找到的空洞）</th><th>1–2R<sub>v</sub>，常用公式</th><th>新方法，只用星系</th><th>新方法，全部物质</th><th>0.3–3R<sub>v</sub>，常用公式</th><th>新方法，只用星系</th><th>新方法，全部物质</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">σ<sub>8</sub> = 0.70</td><td>0.960</td><td>0.986</td><td class="hl">1.017</td><td>0.992</td><td>1.001</td><td class="hl">1.011</td></tr>
+<tr><td style="text-align:left">Ω<sub>m</sub> = 0.25</td><td>0.951</td><td>0.983</td><td class="hl">1.008</td><td>1.000</td><td>1.006</td><td class="hl">1.005</td></tr>
+<tr><td style="text-align:left">基准（σ<sub>8</sub> = 0.82）</td><td>0.933</td><td>0.966</td><td class="hl">1.012</td><td>0.975</td><td>0.976</td><td class="hl">1.003</td></tr>
+<tr><td style="text-align:left">Ω<sub>m</sub> = 0.37</td><td>0.921</td><td>0.954</td><td class="hl">1.013</td><td>0.952</td><td>0.966</td><td class="hl">1.006</td></tr>
+<tr><td style="text-align:left">σ<sub>8</sub> = 0.93</td><td>0.916</td><td>0.953</td><td class="hl">1.010</td><td>0.964</td><td>0.979</td><td class="hl">1.002</td></tr>
+</tbody></table></div>
+<ul>
+<li>速度这一步没有明显偏差（标准：物质空洞 &lt; 5%，星系空洞 &lt; 3%）——通过：最大偏差 4.0%（物质空洞）、1.7%（星系空洞）。</li>
+<li>稀疏本身不是问题（标准 &lt; 5%）——通过：最大偏差 1.0%。</li>
+<li>剩余偏差按 σ<sub>8</sub> 从低到高依次变小（两个范围都要成立）——<b>没过</b>：1–2R<sub>v</sub> 处是 0.986、0.966、0.953，成立；0.3–3R<sub>v</sub> 处是 1.001、0.976、0.979，后两个次序反了，差距小于误差，但按标准算没过。</li>
+<li>仍比常用公式好，1–2R<sub>v</sub> 的 rms——通过：6.6% 降到 3.5%（0.3–3R<sub>v</sub>：2.9% 降到 2.1%）。</li>
+<li>如果空洞由物质来找（R<sub>v</sub> ≥ 8 h⁻¹Mpc，较小），只用星系时 1–2R<sub>v</sub> 处仍在 0.95–1.14 之间，σ<sub>8</sub> = 0.70 的宇宙偏高 14%。所以“误差在 5% 以内”只适用于由星系找到的大空洞。</li>
+</ul>
+<figure><div class="plate"><img src="fig/fig_transport.png" alt="物质检验中各公式推出的 f、TNG300-1 逐个空洞的预测与实测、15 个全新宇宙中星系与物质重建的比较" loading="lazy"></div><figcaption>(a) 物质：球对称公式（灰）、线性理论加当地引力（橙）、新方法（蓝）推出的 f，实心为检验宇宙，空心为开发宇宙，星号为 TNG300-1；(b) TNG300-1 每个空洞的外流与球对称公式之差，横轴预测、纵轴实测；(c) 15 个全新宇宙、由星系找到的空洞：1–2R<sub>v</sub> 处推出的 f，橙色为常用公式，绿色为新方法只用星系，蓝色为新方法用全部物质。</figcaption></figure>
+<p><b class="warn">限制：</b>仍是真实三维速度和真实空间位置，偏袒 b 当作已知；观测中只有视线速度，f 和 b 连在一起。加权用的是每个空洞自己的模板。对 R<sub>v</sub> 只有 5–10 h⁻¹Mpc 的小空洞，如果改用所有空洞的平均形状，1–2R<sub>v</sub> 处星系的平均净外流接近 0，推出的 f 很不稳定，所以小空洞的叠加平均不适合测 f。自引力、共用噪声和偏袒这三条解释，是看到 52 个盒子失败之后才找的。15 个新宇宙确认的是偏差出在“由星系推物质”这一步，具体机制（−1/b 的限制、选择效应）还没有单独证实：−1/b 只直接查了 3 个盒子，而且单靠换一种密度换算（幂律、对数正态）没能修好。</p>
+<p><b>与文献的关系：</b>这里用到的零件都是已知的。最优输运重建有二十多年历史（Brenier 等 2003，arXiv:astro-ph/0304214），Lavaux（2009，arXiv:0912.0516）用它研究过速度流和空洞，BitVF（Sartori 等 2026，arXiv:2601.15378）用它找空洞；密度、散度与剪切的二阶关系见 Chodorowski（1997，arXiv:astro-ph/9704048）；示踪体与物质的外流不同、星系找空洞有选择效应，见 Massara 等（2022，arXiv:2206.14120）；Nikakhtar 等（2023，arXiv:2307.03671）讨论了没有被星系代表的那部分物质怎样处理。没有找到的是：用它修正空洞外流测 f 的偏差、逐个空洞检验，以及把剩余误差拆成“速度公式”和“星系–物质换算”两环。检索靠关键词和摘要，不能保证完整。</p>
 </section>
 
 <section id="valid">
@@ -618,7 +671,7 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 <section id="next">
 <h2>局限与下一步</h2>
 <ul>
-<li><b>主线：宇宙网怎样改变空洞外流，怎样用星系自己把它修正回来。</b>原因已基本查清（结果八）：按质量或星系平均时，片和纤维的引力拉低了外流；R<sub>v</sub> 以外的非线性增强又被潮汐剪切抵消。还差三步：解决修正之后剩下的 7–11% 偏低（二阶公式在高 σ<sub>8</sub> 时不够准）；在多个独立盒子里重复星系的结果；换成视线速度和红移空间，看修正还剩多少。</li>
+<li><b>主线：宇宙网怎样改变空洞外流，怎样用星系自己把它修正回来。</b>原因已查清（结果八），由物质算速度的公式在 R<sub>v</sub> 以外也没有明显偏差了（结果十）。还差两步：第一，改进“由星系推物质分布”，例如给星系配上晕质量，再单独处理没有被星系代表的物质，或用引力透镜直接量空洞的物质亏损；第二，换成视线速度和红移空间，看修正还剩多少。</li>
 <li><b>TNG 只用了 z = 0 一个快照。</b>自建 PM 模拟已有 a = 0.7–1.0 的四个快照（用于拉格朗日分析）。“空洞怎样演化”目前只能从连续性方程推断瞬时速率。下载 z ≈ 0.5、1、2 的快照（每个约 8.2 GB）就能直接比较剖面随时间的变化，并检验 f(z)。</li>
 <li><b>分辨率。</b>TNG300-3 粒子质量 3 × 10⁹ M☉/h，最小的空洞里粒子较少。可以用 TNG300-2 / -1 或 TNG100 的子体积检查小尺度结果是否收敛。</li>
 <li><b>找法依赖。</b>HSW 失效和尺寸函数偏差都指向球形找法本身。用分水岭方法（VIDE / REVOLVER）重找一遍，是判断哪些结论属于物理、哪些属于方法的最直接办法。</li>
@@ -632,7 +685,7 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 </section>
 
 <section id="repro">
-<h2>复现：56 个分析脚本 + 自写 PM 模拟代码（CPU 与 GPU 版）</h2>
+<h2>复现：64 个分析脚本 + 自写 PM 模拟代码（CPU 与 GPU 版）</h2>
 <p>代码在 <code>scripts/</code>，输出在 <code>output/TNG300-3-Dark/</code>。粒子相关的步骤（01–03、05、06、08、11、12）在服务器上并行运行（Linux 下自动用 min(核数, 32) 个进程，可用 <code>NPROC</code> 改）；07、09、10、13、14、15 只读结果文件，在本地运行。</p>
 <div class="tbl"><table>
 <thead><tr><th>脚本</th><th style="text-align:left">内容</th></tr></thead>
@@ -696,6 +749,15 @@ footer{color:var(--mut);font-size:14px;padding-block:28px 48px}
 <tr><td>54_tracer_gravity.py</td><td style="text-align:left">只用星系重建当地引力</td></tr>
 <tr><td>55_formula_plots.py</td><td style="text-align:left">结果八后半部分的作图</td></tr>
 <tr><td>56_outflow_only.py</td><td style="text-align:left">只用外流信号推 f（更正 53、54 号的解读）</td></tr>
+<tr><td>transport.py</td><td style="text-align:left">最优输运求位移、由位移求速度；直接运行即自检</td></tr>
+<tr><td>57_transport_outflow.py</td><td style="text-align:left">新方法的物质检验与四条事先写定的标准</td></tr>
+<tr><td>58_transport_controls.py</td><td style="text-align:left">逐个空洞相关的对照：扣除深浅和大小、换空洞</td></tr>
+<tr><td>59_transport_galaxies.py</td><td style="text-align:left">只用星系重建：TNG300-1 与 HOD 盒子</td></tr>
+<tr><td>60_transport_galaxies_fit.py</td><td style="text-align:left">59 号的汇总和检验</td></tr>
+<tr><td>61_transport_plots.py</td><td style="text-align:left">结果十的作图</td></tr>
+<tr><td>62_transport_galaxy_voids.py</td><td style="text-align:left">空洞也由星系来找</td></tr>
+<tr><td>63_transport_bias.py</td><td style="text-align:left">拆开噪声、自引力、偏袒的作用</td></tr>
+<tr><td>64_transport_fresh.py</td><td style="text-align:left">15 个全新宇宙的最后检验</td></tr>
 </tbody></table></div>
 <div class="codebox"><button class="copy" type="button" data-for="cmd">复制</button><pre id="cmd"><code>bash scripts/run_all.sh                       # 01–04 主流程
 cd scripts
@@ -743,7 +805,15 @@ python 55_formula_plots.py
 bash run_confirm2.sh                                           # 20 个新宇宙 + 仿真巡天 + 速度拆分
 STAGE=B python 40_confirm_flow.py
 MODE=fit STAGE=B python 41_velocity_comparison.py              # 先对每个巡天跑 MODE=run
-STAGE=B python 43_combine.py && STAGE=B python 42_flow_budget.py && STAGE=B python 44_flow_plots.py</code></pre></div>
+STAGE=B python 43_combine.py && STAGE=B python 42_flow_budget.py && STAGE=B python 44_flow_plots.py
+# 结果十（物质部分在本地，星系部分在 CPU 服务器）
+python transport.py                                            # 自检
+for s in PM_fid TNG300-1s; do SIM=$s python 57_transport_outflow.py; done                               # 要跑全部 15 个 PM 宇宙
+ALL=1 MODE=fit python 57_transport_outflow.py && python 58_transport_controls.py
+bash run_transport.sh                                          # 59、60 号
+for s in 1 2 3 4 5 6; do SIM=H_fid_s$s python 62_transport_galaxy_voids.py; done && MODE=fit python 62_transport_galaxy_voids.py   # 其他宇宙学用种子 4-6
+bash run_fresh.sh && bash run_fresh2.sh                        # 15 个新宇宙、63 与 64 号
+python 61_transport_plots.py</code></pre></div>
 </section>
 </main>
 <footer class="wrap">数据：IllustrisTNG 公开数据（Nelson et al. 2019）。所有数值均来自本项目脚本的实际输出，误差除注明外为统计误差。</footer>
